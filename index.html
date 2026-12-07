@@ -4536,6 +4536,29 @@
     .lh-notification-tools h3 { margin: 0 0 16px; font-size: 16px; }
     .lh-notification-tools .lh-input { box-sizing: border-box; width: 100%; min-width: 0; }
     .lh-notification-tools .lh-teams-notification-status small { overflow-wrap: anywhere; }
+    .lh-teams-notification-help-trigger {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 1px solid #1f355e;
+      border-radius: 50%;
+      color: #1f355e;
+      background: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lh-teams-notification-help-trigger:hover { background: #f2f3f4; }
+    #lh-ops-refinement .lh-modal.lh-teams-notification-help {
+      box-sizing: border-box;
+      width: min(640px,calc(100vw - 32px));
+      padding: 0;
+      border: 0;
+      color: #231f20;
+    }
+    .lh-teams-notification-help::backdrop { background: rgba(20,46,83,.6); }
+    .lh-teams-notification-help ol { margin: 0; padding-left: 24px; }
+    .lh-teams-notification-help li + li { margin-top: 12px; }
     .lh-configuration-card-wrap .lh-data-view-card {
       height: 54px;
       padding-right: 42px;
@@ -5805,6 +5828,7 @@
       <div class="lh-page-head">
         <div><div class="lh-eyebrow" id="lh-eyebrow">Configuration</div><h1 id="lh-page-title">Data Load</h1><p id="lh-page-subtitle" hidden></p></div>
         <div class="lh-page-tools">
+          <button class="lh-teams-notification-help-trigger" id="lh-teams-notification-help-trigger" type="button" aria-label="Help: get a Teams notification link" aria-haspopup="dialog" aria-controls="lh-teams-notification-help" title="How to get a Teams notification link" hidden>?</button>
           <div class="lh-actions"><button class="lh-button" type="button" id="lh-reset-config-progress" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 5.5A6 6 0 1 0 14 9"/><path d="M10.5 5.5h3v-3"/></svg>Reset Checkmarks</button><button class="lh-button" type="button" data-page-action="save" data-toast="View saved for the Operations team.">Save view</button><button class="lh-button" type="button" data-page-action="export" data-toast="Export package prepared with tables, charts, and issue references.">Export</button><button class="lh-button primary" type="button" id="lh-primary-action">Start data transfer</button></div>
         </div>
       </div>
@@ -9428,7 +9452,6 @@
         const editing = teamsNotificationEditing === notificationModule || !settings;
         if (editing) return `
           <div class="lh-field lh-teams-notification-field">
-            <div class="lh-kicker">Optional</div>
             <label class="lh-field-label" for="lh-teams-notification-${notificationModule}">Teams link</label>
             <input class="lh-input" id="lh-teams-notification-${notificationModule}" type="url" value="${escapeHtml(teamsNotificationDrafts[notificationModule] ?? settings?.url ?? '')}" autocomplete="off" data-teams-notification-url="${notificationModule}"/>
             <span class="lh-help">Receives ${label} run progress notifications</span>
@@ -9441,7 +9464,6 @@
         })();
         return `
           <div class="lh-field lh-teams-notification-field">
-            <div class="lh-kicker">Optional</div>
             <span class="lh-field-label">Teams Notifications</span>
             <div class="lh-teams-notification-status">
               <span><strong>Notifications connected</strong><small>${escapeHtml(displayUrl)} · Updated by ${configurationCurrentUser} on ${updatedDate}</small></span>
@@ -9465,7 +9487,22 @@
             <section class="lh-configuration-tab-panel ${notifications ? 'is-notifications' : ''}" ${notifications ? 'aria-labelledby="lh-page-title"' : planPhase === '2' ? `id="lh-configuration-panel" role="tabpanel" aria-labelledby="lh-configuration-tab-${configurationSection}"` : `aria-label="${sectionTitle}"`}>
               ${notifications ? `<div class="lh-notification-tools">${Object.entries(teamsNotificationLabels).map(([key,label]) => `<article aria-label="${label} notifications"><h3>${label}</h3>${teamsNotificationSection(key)}</article>`).join('')}</div>` : application ? `<h2 class="lh-configuration-subheading">Display Options</h2>${cards(sectionWorkflows.slice(0,3))}<h2 class="lh-configuration-subheading">Attribute Configuration</h2>${cards(sectionWorkflows.slice(3))}<h2 class="lh-configuration-subheading">Notifications</h2>${cards([['notifications','Notifications','Manage Teams notification links for Data Load, LoF, CoF, and Risk Assessment.','notifications']])}<h2 class="lh-configuration-subheading">Documentation</h2>${cards(configurationWorkflowGroups[2][2])}` : dataTreatment || cards(sectionWorkflows)}
             </section>
-          </div>`;
+          </div>
+          ${notifications ? `<dialog class="lh-modal lh-teams-notification-help" id="lh-teams-notification-help" aria-labelledby="lh-teams-notification-help-title">
+            <header class="lh-modal-head"><h2 id="lh-teams-notification-help-title">How to get a Teams notification link</h2><button class="lh-modal-close" type="button" aria-label="Close Teams notification link help" data-teams-notification-help-close>×</button></header>
+            <div class="lh-modal-body">
+              <ol>
+                <li>Open Microsoft Teams, then <strong>Workflows</strong> from Apps or your channel menu.</li>
+                <li>Search for a webhook template such as <strong>Send webhook alerts to a channel</strong>; choose authentication approved by your organization for the notification sender.</li>
+                <li>Sign in if prompted, select <strong>Team</strong> and <strong>Channel</strong>, then <strong>Save</strong> to create the workflow.</li>
+                <li>From workflow details, copy the <strong>webhook URL</strong>, not the channel's <strong>Get link to channel</strong> sharing link.</li>
+                <li>Return here, paste the URL into <strong>Teams link</strong> on the relevant card, then select <strong>Save Link</strong>. For an existing link, select <strong>Update Link</strong>, paste the new URL, then select <strong>Save Update</strong>.</li>
+              </ol>
+              <p>If Workflows or the template is unavailable, contact your Microsoft Teams administrator. Keep the webhook URL private.</p>
+              <p><a href="https://support.microsoft.com/en-us/workflows/send-messages-in-teams-using-incoming-webhooks" target="_blank" rel="noopener noreferrer">Microsoft Teams incoming webhook guide (opens in a new tab)</a></p>
+            </div>
+            <footer class="lh-modal-footer"><button class="lh-button primary" type="button" data-teams-notification-help-close>Got it</button></footer>
+          </dialog>` : ''}`;
       };
 
       const availableRiskResultGroups = () => [
@@ -11680,6 +11717,7 @@
         root.classList.toggle('lh-cof-xd-phase-one', cofPhaseOneRoute || (sharedWorkflowStyle && moduleName === 'cof'));
         root.querySelectorAll('.lh-actions .lh-button:not(#lh-primary-action):not(#lh-reset-config-progress)').forEach(button => button.hidden = configurationHomeRoute || riskManagementRoute || dataTransferRoute || dataProgressRoute || dataHistoryRoute || dataExportRoute || lofConfigureRoute || lofProgressRoute || lofHistoryRoute || cofConfigureRoute || cofProgressRoute || cofHistoryRoute || riskPhaseOneRoute || riskPhaseTwoRoute || riskProgressRoute || (lofResultsRoute && button.dataset.pageAction === 'save') || (moduleName === 'log' && button.dataset.pageAction !== 'export'));
         resetConfigProgress.hidden = !configurationHomeRoute || (planPhase === '2' && configurationSection === 'client-preferences' && configurationTool === 'notifications');
+        root.querySelector('#lh-teams-notification-help-trigger').hidden = !(configurationHomeRoute && configurationSection === 'client-preferences' && configurationTool === 'notifications');
         root.querySelector('#lh-validation-comparison').hidden = !(planPhase === '2' && riskValidationRoute && validationModel === 'lof' && validationSurface === 'graph');
         root.querySelector('#lh-validation-filters').hidden = !(planPhase === '2' && riskValidationRoute && validationModel === 'lof' && validationSurface === 'graph');
         const appliedFilterCount = validationAppliedFilterCount();
@@ -11712,7 +11750,6 @@
           button.classList.toggle('is-active', active);
           button.setAttribute('aria-pressed', String(active));
         });
-        refinementNav.hidden = !isJanaAdmin();
         riskOverviewNav.hidden = planPhase === '1';
         riskBulkExport.hidden = planPhase !== '2';
         resultsExplorer.hidden = planPhase !== '2';
@@ -11749,9 +11786,9 @@
         else riskDashboard.removeAttribute('aria-current');
         refinementTrigger.classList.toggle('is-active', !dataManagementRoute && !riskManagementRoute && !phmsaReportRoute);
         refinementTrigger.classList.toggle('is-home-link',planPhase === '2');
-        refinementNav.hidden = planPhase === '2';
+        refinementNav.hidden = planPhase === '2' || !isJanaAdmin();
         const profileConfiguration = root.querySelector('[data-profile-configuration]');
-        profileConfiguration.hidden = planPhase !== '2';
+        profileConfiguration.hidden = planPhase !== '2' || !isJanaAdmin();
         if (planPhase === '2' && configurationHomeRoute) profileConfiguration.setAttribute('aria-current','page');
         else profileConfiguration.removeAttribute('aria-current');
         if (planPhase === '2') {
@@ -11849,6 +11886,10 @@
           refinementTrigger.classList.remove('is-active');
         }
         host.innerHTML = documentationRoute ? `<iframe class="lh-user-guide-frame" src="./${releaseNotesRoute ? 'release-notes' : 'user-guide'}/index.html?phase=${planPhase}&amp;usertype=${userType}" title="Lighthouse TIMP ${releaseNotesRoute ? 'Release Notes' : 'User Guide'}"></iframe>` : screenBuilders[moduleName][viewName]();
+        const teamsNotificationHelp = host.querySelector('#lh-teams-notification-help');
+        const teamsNotificationHelpTrigger = root.querySelector('#lh-teams-notification-help-trigger');
+        teamsNotificationHelpTrigger.onclick = () => teamsNotificationHelp?.showModal();
+        teamsNotificationHelp?.querySelectorAll('[data-teams-notification-help-close]').forEach(button => button.addEventListener('click',() => teamsNotificationHelp.close()));
         if (configurationJobRoute) {
           if (phmsaHistoryOnly) viewTabs.style.display = 'none';
           primaryAction.hidden = true;
