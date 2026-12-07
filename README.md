@@ -7,3 +7,21 @@ The canonical repository is internal. GitHub's default `GITHUB_TOKEN` is scoped
 to the repository where a workflow runs, so this Pages repository cannot read
 the canonical source in a secretless cross-repository workflow. Synchronization
 must therefore run from an authenticated context with access to both repositories.
+
+## Publishing
+
+Export the committed `prototypes/risk-model-refinement/` tree from Product
+`main`, never a local working copy. Map
+`lighthouse-operations-refinement-views-timp.html` to `index.html`, copy its
+sibling runtime JavaScript files, and preserve the `user-guide/` and
+`release-notes/` directory layouts. Do not publish source tests or planning
+documents. Keep the standalone HTML wrapper and `.nojekyll`.
+
+GitHub Pages uses the repository's existing **Deploy from a branch** setting:
+`main`, `/` (root). Merging the sync into `main` triggers the native
+`pages-build-deployment` workflow; no additional workflow or automation is
+required. Verify the deployment and live HTML and assets after publication.
+
+Last synchronized source:
+`JANA-Technology/Lighthouse-TIMP-Product@b2b1c1c84545f5d6f245cadc3af2dddb7758c7b4`
+(Product PR #54).
