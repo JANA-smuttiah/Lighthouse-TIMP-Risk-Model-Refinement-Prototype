@@ -1,9 +1,9 @@
 window.lhConfigurationJobs = {
-  create({escapeHtml,showToast,onChange,historyRows,onPhmsaComplete,reportHistory,bindReportHistory,progressStartedTile,formatDurationMinutes,transferTimestamp,canGenerateReport = () => true}) {
+  create({escapeHtml,showToast,onChange,historyRows,onPhmsaComplete,reportHistory,bindReportHistory,canGenerateReport = () => true,getCurrentUser = () => ''}) {
     const definitions = {
       lrs:{title:'Linear Reference System',description:'Build route reference measures for the current asset selection.',steps:['Validate loaded route data','Build route references','Calculate route measures','Check reference continuity']},
       ds:{title:'Dynamic Segmentation',description:'Segment the current asset selection using route measures and loaded attributes.',steps:['Validate route measures','Locate attribute boundaries','Build dynamic segments','Check segment coverage']},
-      'phmsa-report':{title:'Generate PHMSA Report',steps:['Validate report configuration','Read latest assessment results','Prepare operator reporting tables','Finalize report snapshot']}
+      'phmsa-report':{title:'Generate PHMSA Report',steps:['Generate report snapshot']}
     };
     const states = new Map(Object.keys(definitions).map(type => [type,{draft:{name:'',notes:''},jobs:[]}]));
     const successfulRuns = () => historyRows.filter(run => run.status === 'Completed');
@@ -19,7 +19,7 @@ window.lhConfigurationJobs = {
       if (done) {
         job.endedAt = Date.now();
         try {
-          if (type === 'phmsa-report') onPhmsaComplete(job.sourceRun,new Date(job.endedAt));
+          if (type === 'phmsa-report') onPhmsaComplete(job.sourceRun,new Date(job.endedAt),{generatedBy:job.generatedBy});
           job.status = 'Completed';
         } catch (error) {
           job.status = 'Failed';
@@ -41,11 +41,12 @@ window.lhConfigurationJobs = {
       const job = {
         id:nextId++,name,notes:input.notes || '',status:'In Progress',step:0,
         sourceRun:source ? {...source} : null,
+        generatedBy:type === 'phmsa-report' ? getCurrentUser() : '',
         startedAt:Date.now(),endedAt:null,error:'',stepTimes:[]
       };
       state.jobs.unshift(job);
-      job.timer = setTimeout(() => finishStep(type,job),1000);
-      onChange(type,'results');
+      job.timer = setTimeout(() => finishStep(type,job),type === 'phmsa-report' ? 5000 : 1000);
+      onChange(type,type === 'phmsa-report' ? 'comparison' : 'results');
       return job;
     };
     const cancel = type => {
@@ -59,13 +60,6 @@ window.lhConfigurationJobs = {
     };
     const configure = type => {
       const {draft} = states.get(type),definition = definitions[type],active = activeJob(type);
-      if (type === 'phmsa-report') {
-        const available = successfulRuns().length > 0;
-        return `<section class="lh-screen lh-configuration-job" aria-label="PHMSA report configuration">
-          <button class="lh-button primary" type="button" data-job-execute ${active || !available ? 'disabled' : ''}${active ? ' title="A PHMSA report run is already in progress."' : ''}${!available ? ' aria-describedby="lh-phmsa-execution-unavailable"' : ''}>Generate PHMSA Report</button>
-          ${available ? '' : '<p id="lh-phmsa-execution-unavailable" role="status">Complete a Risk Assessment before generating a report.</p>'}
-        </section>`;
-      }
       return `<section class="lh-screen lh-configuration-job" aria-label="${definition.title} configuration">
         <form data-configuration-job-form>
           <h2>Configure ${definition.title}</h2><p>${definition.description}</p>
@@ -79,51 +73,8 @@ window.lhConfigurationJobs = {
         </form>
       </section>`;
     };
-    const phmsaProgress = job => {
-      const {steps} = definitions['phmsa-report'];
-      const completed = job.step - (job.status === 'Failed' ? 1 : 0);
-      const percent = Math.round(completed / steps.length * 100);
-      const running = job.status === 'In Progress';
-      const elapsedMinutes = Math.max(0,Math.floor(((job.endedAt ?? Date.now()) - job.startedAt) / 60000));
-      const row = (step,index) => {
-        const status = index < job.step
-          ? job.status === 'Failed' && index === job.step-1 ? 'Failed' : 'Completed'
-          : running && index === job.step ? 'In Progress' : job.status === 'Canceled' ? 'Canceled' : 'Not started';
-        const timestamp = index < job.step ? job.stepTimes[index]
-          : status === 'In Progress' ? job.stepTimes[index-1] ?? job.startedAt
-          : status === 'Canceled' ? job.endedAt : null;
-        return `<tr><td>${index+1}</td><td>${step}</td><td>${status}</td><td>${timestamp === null ? '&mdash;' : escapeHtml(transferTimestamp(new Date(timestamp)))}</td></tr>`;
-      };
-      return `<section class="lh-data-progress-page lh-phmsa-progress" aria-label="PHMSA report progress">
-        <div class="lh-data-progress-run lh-unified-progress">
-          <aside class="lh-data-progress-summary lh-model-progress-summary">
-            <div class="lh-kicker">Run Summary</div>
-            <div class="lh-kpis">
-              <div class="lh-kpi"><div class="label">Overall progress</div><div class="value${job.status === 'Failed' ? ' bad' : ''}">${percent}%</div><div class="sub">${completed} of ${steps.length} status updates</div></div>
-              <div class="lh-kpi"><div class="label">Duration</div><div class="value">${escapeHtml(formatDurationMinutes(elapsedMinutes))}</div><div class="sub" role="status" aria-live="polite">${running ? 'Run in progress' : `Run ${job.status.toLowerCase()}`}</div></div>
-              <div class="lh-kpi"><div class="label">Assessments processed</div><div class="value">${job.step >= 2 ? 1 : 0}</div><div class="sub">of 1 assessment</div></div>
-              ${progressStartedTile(job.startedAt)}
-            </div>
-            ${running ? '<div class="lh-data-transfer-actions lh-configuration-job-actions"><button class="lh-button" type="button" data-job-cancel>Cancel Run</button></div>' : ''}
-          </aside>
-          <section class="lh-data-progress-workspace" aria-label="PHMSA status updates">
-            <div class="lh-kicker">PHMSA Progress</div>
-            <div class="lh-transfer-progress-head lh-transfer-progress-details">
-              <strong>${escapeHtml(job.sourceRun.name || job.name)}</strong>
-              <span class="lh-transfer-progress-meta"><small>Run ID: ${job.id} | Risk Assessment: ${escapeHtml(job.sourceRun.id)}</small></span>
-            </div>
-            <div class="lh-progress" role="progressbar" aria-label="PHMSA report generation" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100"><span style="width:${percent}%"></span></div>
-            <div class="lh-table-wrap lh-transfer-progress-table lh-model-status-table" role="region" aria-label="PHMSA report status table" tabindex="0">
-              <table class="lh-table"><thead><tr><th scope="col">#</th><th scope="col">Description</th><th scope="col">Status</th><th scope="col">Date Created</th></tr></thead><tbody>${steps.map(row).join('')}</tbody></table>
-            </div>
-            ${job.error ? `<p class="lh-run-field-error" role="alert">${escapeHtml(job.error)}</p>` : ''}
-          </section>
-        </div>
-      </section>`;
-    };
     const progress = type => {
       const job = states.get(type).jobs[0],definition = definitions[type];
-      if (type === 'phmsa-report') return job ? phmsaProgress(job) : `<section class="lh-screen" aria-label="PHMSA report progress"><div class="lh-data-progress-empty" role="status"><div><strong>No run is currently in progress.</strong><p>Go to Configure, then select Generate PHMSA Report.</p></div></div></section>`;
       if (!job) return `<section class="lh-screen lh-configuration-job"><h2>No run started</h2><p>Configure a ${definition.title} run to view progress.</p><button class="lh-button" type="button" data-job-view="run">Go to Configure</button></section>`;
       return `<section class="lh-screen lh-configuration-job" aria-label="${definition.title} progress">
         <h2>${escapeHtml(job.name)}</h2><p role="status" aria-live="polite">${job.status} &middot; ${job.step} of ${definition.steps.length} steps</p>
@@ -140,13 +91,19 @@ window.lhConfigurationJobs = {
       </section>`;
     };
     const screen = (type,view) => {
-      if (historyOnly(type)) return reportHistory();
+      if (type === 'phmsa-report') {
+        const jobs = states.get(type).jobs;
+        const canGenerate = canGenerateReport();
+        const incomplete = jobs.filter(job => ['Canceled','Failed'].includes(job.status));
+        return reportHistory({
+          canGenerate,canStart:successfulRuns().length > 0,generating:Boolean(activeJob(type)),
+          error:jobs[0]?.status === 'Failed' ? jobs[0].error : ''
+        })+(canGenerate && incomplete.length ? `<h2>Other generation attempts</h2>${history(type,incomplete)}` : '');
+      }
       if (view === 'run') return configure(type);
       if (view === 'results') return progress(type);
       const jobs = states.get(type).jobs;
-      if (type !== 'phmsa-report') return history(type,jobs);
-      const incomplete = jobs.filter(job => job.status !== 'Completed');
-      return reportHistory()+(incomplete.length ? `<h2>Other generation attempts</h2>${history(type,incomplete)}` : '');
+      return history(type,jobs);
     };
     const bind = (host,type,view) => {
       if (historyOnly(type)) {
@@ -173,7 +130,7 @@ window.lhConfigurationJobs = {
           catch (error) { showToast(error.message); }
         });
       }
-      if (type === 'phmsa-report' && view === 'comparison') bindReportHistory(host);
+      if (type === 'phmsa-report') bindReportHistory(host);
     };
     return {screen,bind,start,cancel};
   }
