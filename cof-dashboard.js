@@ -48,6 +48,11 @@
   const impactColors = ['#51B0B0','#82ACFF','#1F355E','#24B4E9','#427EC3','#55C390','#C99459','#9B72AA','#D3788C','#80904C'];
   const bufferView = {zoom: 1, pipeline: true, buffer: true, structures: true};
   let mapOpen = false;
+  let detachedMap = null;
+  const activeDetachedMap = () => {
+    if (detachedMap?.window.closed) detachedMap = null;
+    return detachedMap;
+  };
   const defaultStructureColor = '#c99459';
   const demoStructureTypes = ['Residential','Commercial','School','Shed','Hospital'];
   let structureTypeFor = () => undefined;
@@ -305,9 +310,9 @@
         <text x="400" y="398">Residential district</text>
       </g></g>`;
   };
-  const renderMap = () => {
+  const renderMap = (view = bufferView) => {
     const asset = (summaryDrill.asset && summaryRouteRanking().rows.slice(0,20).find(row => assetId(row) === summaryDrill.asset)) || activeAsset();
-    const header = '<header><strong>Segment &amp; buffer map</strong></header>';
+    const header = `<header><strong><button class="lh-validation-drill-back" type="button" data-cof-map-close aria-label="Hide map" title="Hide map"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>Segment &amp; buffer map</strong>${asset ? '<button class="lh-validation-drill-back" type="button" data-cof-map-popout aria-label="Open map in a new window" title="Open map in a new window"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h6v6m0-6-9 9m7-1v6H5V7h6"/></svg></button>' : ''}</header>`;
     if (!asset) return `<section class="lh-cof-card lh-cof-buffer-map" aria-label="Segment buffer map">${header}<p class="lh-cof-note">No matching segments.</p></section>`;
     const count = asset.structures, seed = neighborhoodSeed(asset);
     const start = 170 + (seed >>> 8)%82, end = 548 + (seed >>> 16)%78;
@@ -325,18 +330,18 @@
     }).join('');
     return `<section class="lh-cof-card lh-cof-buffer-map" aria-label="Selected segment buffer map">${header}
       <div class="lh-cof-satellite-map" aria-label="Illustrative street map">
-        <div class="lh-cof-satellite-scene" style="transform:scale(${bufferView.zoom})">
+        <div class="lh-cof-satellite-scene" style="transform:scale(${view.zoom})">
           <svg viewBox="0 0 800 440" preserveAspectRatio="none" role="img" aria-label="${escape(`${assetName(asset)}; ${format(count)} associated structures at illustrative positions`)}"><title>Illustrative segment overlays; demo location, not the asset's geographic location</title>
             ${streetScene(seed)}
-            <g data-cof-buffer-layer="buffer" ${bufferView.buffer ? '' : 'hidden'}><rect data-cof-scatter-buffer x="${start-100}" y="110" width="${end-start+200}" height="220" rx="110" fill="#57c6cc" fill-opacity=".22" stroke="#33969d" stroke-width="2" stroke-dasharray="7 4"/></g>
-            <g data-cof-buffer-layer="pipeline" ${bufferView.pipeline ? '' : 'hidden'}><path d="M0 220H800" fill="none" stroke="#427ec3" stroke-width="3"/><path data-cof-scatter-segment d="M${start} 220H${end}" stroke="#f343ae" stroke-width="5" stroke-linecap="round"/><circle cx="${start}" cy="220" r="5" fill="#fff" stroke="#a53175"/><circle cx="${end}" cy="220" r="5" fill="#fff" stroke="#a53175"/></g>
-            <g data-cof-buffer-layer="structures" ${bufferView.structures ? '' : 'hidden'}>${footprints}</g>
+            <g data-cof-buffer-layer="buffer" ${view.buffer ? '' : 'hidden'}><rect data-cof-scatter-buffer x="${start-100}" y="110" width="${end-start+200}" height="220" rx="110" fill="#57c6cc" fill-opacity=".22" stroke="#33969d" stroke-width="2" stroke-dasharray="7 4"/></g>
+            <g data-cof-buffer-layer="pipeline" ${view.pipeline ? '' : 'hidden'}><path d="M0 220H800" fill="none" stroke="#427ec3" stroke-width="3"/><path data-cof-scatter-segment d="M${start} 220H${end}" stroke="#f343ae" stroke-width="5" stroke-linecap="round"/><circle cx="${start}" cy="220" r="5" fill="#fff" stroke="#a53175"/><circle cx="${end}" cy="220" r="5" fill="#fff" stroke="#a53175"/></g>
+            <g data-cof-buffer-layer="structures" ${view.structures ? '' : 'hidden'}>${footprints}</g>
           </svg>
         </div>
-        <div class="lh-cof-satellite-zoom" aria-label="Map zoom"><button type="button" data-cof-buffer-zoom="in" aria-label="Zoom in street map" ${bufferView.zoom >= 3 ? 'disabled' : ''}>+</button><button type="button" data-cof-buffer-zoom="out" aria-label="Zoom out street map" ${bufferView.zoom <= 1 ? 'disabled' : ''}>&minus;</button></div>
+        <div class="lh-cof-satellite-zoom" aria-label="Map zoom"><button type="button" data-cof-buffer-zoom="in" aria-label="Zoom in street map" ${view.zoom >= 3 ? 'disabled' : ''}>+</button><button type="button" data-cof-buffer-zoom="out" aria-label="Zoom out street map" ${view.zoom <= 1 ? 'disabled' : ''}>&minus;</button></div>
         <div class="lh-cof-satellite-menus">
           <details data-cof-map-menu="legend"><summary aria-label="Map legend" title="Legend">&#9776;</summary><div class="lh-cof-map-popover lh-cof-buffer-legend"><strong>Legend</strong><div class="lh-cof-map-legend"><span><i style="background:#f343ae"></i>Selected segment<b data-cof-legend-value="segment" title="Source measure range; units unconfirmed">${escape(precise(asset.from))}&ndash;${escape(precise(asset.to))}</b></span><span><i style="background:#57c6cc"></i>Buffer zone<b data-cof-legend-value="buffer" title="Buffer distance is not supplied in the workbook">Not supplied</b></span></div><div class="lh-cof-map-legend" data-cof-structure-legend="${format(count)}"></div></div></details>
-          <details data-cof-map-menu="layers"><summary aria-label="Map layers" title="Layers">&#9633;</summary><div class="lh-cof-map-popover"><strong>Layers</strong>${[['pipeline','Pipeline'],['buffer','Buffer zone'],['structures','Structures']].map(([key,title]) => `<label><input type="checkbox" data-cof-buffer-layer-toggle="${key}" ${bufferView[key] ? 'checked' : ''}>${title}</label>`).join('')}</div></details>
+          <details data-cof-map-menu="layers"><summary aria-label="Map layers" title="Layers">&#9633;</summary><div class="lh-cof-map-popover"><strong>Layers</strong>${[['pipeline','Pipeline'],['buffer','Buffer zone'],['structures','Structures']].map(([key,title]) => `<label><input type="checkbox" data-cof-buffer-layer-toggle="${key}" ${view[key] ? 'checked' : ''}>${title}</label>`).join('')}</div></details>
         </div>
         <div class="lh-cof-satellite-credit"><span>Illustrative neighborhood</span></div>
       </div>
@@ -642,21 +647,27 @@
       summaryPlotObserver.observe(summarySvg);
     }
     const map = host.querySelector('.lh-cof-map-rail');
-    const mapToggle = host.querySelector('[data-cof-map-toggle]');
-    const syncMapPanel = () => {
-      map.hidden = !mapOpen;
-      mapToggle.setAttribute('aria-expanded', String(mapOpen));
-      const label = mapOpen ? 'Hide map' : 'Show map';
-      mapToggle.setAttribute('aria-label', label);
-      mapToggle.title = label;
+    const mapClose = map.querySelector('[data-cof-map-close]');
+    mapClose.onclick = () => {
+      mapOpen = false;
+      map.hidden = true;
       layoutScatter();
+      const selected = dashboard.querySelector('[data-cof-summary-route][aria-pressed="true"]')
+        || dashboard.querySelector('[data-cof-point][aria-pressed="true"]')
+        || dashboard.querySelector('[data-cof-spot="metric"]');
+      selected?.focus();
     };
-    mapToggle.onclick = () => {
-      mapOpen = !mapOpen;
-      syncMapPanel();
-    };
-    syncMapPanel();
+    map.hidden = !mapOpen;
+    layoutScatter();
     paintStructureColors(map);
+    bindMapControls(map, bufferView);
+    syncDetachedMap();
+    map.querySelector('[data-cof-map-popout]')?.addEventListener('click', () => {
+      if (!openMapWindow(map)) return;
+      mapOpen = false;
+      map.hidden = true;
+      layoutScatter();
+    });
     const pointTooltip = dashboard.querySelector('.lh-cof-point-tooltip');
     const hidePointTooltip = point => {
       pointTooltip.hidden = true;
@@ -765,7 +776,7 @@
     activate('[data-cof-summary-route]', control => {
       const row = summaryRouteRanking().rows[Number(control.dataset.cofSummaryRoute)];
       summaryDrill.asset = assetId(row);
-      mapOpen = true;
+      mapOpen = !activeDetachedMap();
       refresh(`[data-cof-summary-route="${control.dataset.cofSummaryRoute}"]`);
     });
     if (canComment()) {
@@ -822,30 +833,10 @@
       else hiddenSummaryModels.add(model);
       refresh(`[data-cof-summary-legend="${model}"]`);
     }));
-    map.querySelectorAll('[data-cof-buffer-zoom]').forEach(button => button.addEventListener('click', () => {
-      bufferView.zoom = Math.max(1, Math.min(3, bufferView.zoom + (button.dataset.cofBufferZoom === 'in' ? .5 : -.5)));
-      map.querySelector('.lh-cof-satellite-scene').style.transform = `scale(${bufferView.zoom})`;
-      map.querySelectorAll('[data-cof-buffer-zoom]').forEach(control => {
-        control.disabled = control.dataset.cofBufferZoom === 'in' ? bufferView.zoom >= 3 : bufferView.zoom <= 1;
-      });
-    }));
-    map.querySelectorAll('[data-cof-buffer-layer-toggle]').forEach(control => control.addEventListener('change', () => {
-      const key = control.dataset.cofBufferLayerToggle;
-      bufferView[key] = control.checked;
-      map.querySelector(`[data-cof-buffer-layer="${key}"]`).toggleAttribute('hidden', !control.checked);
-    }));
-    map.querySelectorAll('[data-cof-map-menu]').forEach(menu => {
-      menu.addEventListener('toggle', () => {
-        if (menu.open) map.querySelectorAll('[data-cof-map-menu]').forEach(other => { if (other !== menu) other.open = false; });
-      });
-      menu.addEventListener('keydown', event => {
-        if (event.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); }
-      });
-    });
     dashboard.querySelectorAll('[data-cof-asset], [data-cof-point]').forEach(button => {
       const selectAsset = () => {
         summaryDrill.asset = '';
-        if (button.hasAttribute('data-cof-point')) mapOpen = true;
+        if (button.hasAttribute('data-cof-point')) mapOpen = !activeDetachedMap();
         if (button.hasAttribute('data-cof-route-stack')) spot.metric = 'ALL';
         spot.asset = button.dataset.cofAsset || button.dataset.cofPoint;
         spot.scope = spot.metric === 'INJURY' ? 'sample' : 'asset';
@@ -1018,6 +1009,79 @@
       } else if (key === 'people') download([['Source sheet', 'Source row', ...scenarios.flatMap(([code]) => [`Min_${code}`, `Max_${code}`])], [label(state.people), data[state.people].sourceRow, ...data[state.people].values]], 'cof-human-consequence-bounds.csv');
       else download([['Version', 'Source row', 'Impact model', 'Scenario', 'USD'], ...data.segment.flatMap(run => run.rows.map(row => [run.label, row.sourceRow, row.values[4], scenarios[state.scenario][0], row.values[segmentOrder[state.scenario]]]))], 'cof-mr2-segment-comparison.csv');
     }));
+  };
+  const bindMapControls = (map, view) => {
+    const zoomButtons = map.querySelectorAll('[data-cof-buffer-zoom]');
+    zoomButtons.forEach(button => button.addEventListener('click', () => {
+      view.zoom = Math.max(1, Math.min(3, view.zoom + (button.dataset.cofBufferZoom === 'in' ? .5 : -.5)));
+      map.querySelector('.lh-cof-satellite-scene').style.transform = `scale(${view.zoom})`;
+      zoomButtons.forEach(control => {
+        control.disabled = control.dataset.cofBufferZoom === 'in' ? view.zoom >= 3 : view.zoom <= 1;
+      });
+    }));
+    map.querySelectorAll('[data-cof-buffer-layer-toggle]').forEach(control => control.addEventListener('change', () => {
+      const key = control.dataset.cofBufferLayerToggle;
+      view[key] = control.checked;
+      map.querySelector(`[data-cof-buffer-layer="${key}"]`).toggleAttribute('hidden', !control.checked);
+    }));
+    const menus = map.querySelectorAll('[data-cof-map-menu]');
+    menus.forEach(menu => {
+      menu.addEventListener('toggle', () => {
+        if (menu.open) menus.forEach(other => { if (other !== menu) other.open = false; });
+      });
+      menu.addEventListener('keydown', event => {
+        if (event.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); }
+      });
+    });
+  };
+  const syncDetachedMap = () => {
+    const detached = activeDetachedMap();
+    if (!detached) return;
+    const {doc, view} = detached;
+    const menu = doc.querySelector('[data-cof-map-menu][open]')?.dataset.cofMapMenu;
+    const template = doc.createElement('template');
+    template.innerHTML = renderMap(view);
+    const card = template.content.firstElementChild;
+    card.querySelectorAll('[data-cof-map-close], [data-cof-map-popout]').forEach(button => button.remove());
+    if (menu) card.querySelector(`[data-cof-map-menu="${menu}"]`)?.setAttribute('open','');
+    paintStructureColors(card);
+    bindMapControls(card, view);
+    doc.body.replaceChildren(card);
+  };
+  const openMapWindow = map => {
+    const popout = window.open('about:blank', '_blank', 'popup,width=1000,height=740');
+    let status = map.querySelector('[data-cof-map-popout-status]');
+    if (!popout) {
+      if (!status) {
+        status = document.createElement('p');
+        status.className = 'lh-cof-note';
+        status.dataset.cofMapPopoutStatus = '';
+        status.setAttribute('role','alert');
+        map.querySelector('.lh-cof-buffer-map > header').after(status);
+      }
+      status.textContent = 'The map window was blocked. Allow pop-ups for this site and try again.';
+      return false;
+    }
+    status?.remove();
+    popout.opener = null;
+    const doc = popout.document;
+    doc.documentElement.lang = 'en';
+    doc.title = 'Segment & buffer map | Lighthouse TIMP';
+    const viewport = doc.createElement('meta');
+    viewport.name = 'viewport';
+    viewport.content = 'width=device-width, initial-scale=1';
+    doc.head.append(viewport, doc.importNode(document.querySelector('style[data-cof-map-styles]'),true));
+    const style = doc.createElement('style');
+    style.textContent = 'body { margin: 0; height: 100dvh; font: 14px Inter, system-ui, sans-serif; color: #1f355e; } .lh-cof-buffer-map { border: 0; border-radius: 0; }';
+    doc.head.append(style);
+    const detached = {window: popout, doc, view: {...bufferView}};
+    detachedMap = detached;
+    popout.addEventListener('pagehide', () => {
+      if (detachedMap === detached) detachedMap = null;
+    }, {once:true});
+    syncDetachedMap();
+    popout.focus();
+    return true;
   };
   const layoutSummaryPlot = svg => {
     if (!svg.clientWidth || !svg.clientHeight) return;

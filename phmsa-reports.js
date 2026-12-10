@@ -16,32 +16,42 @@ window.lhPhmsaReports = {
       if (!Number.isFinite(timestamp)) throw new Error('PHMSA baseline generation date is invalid.');
       const generations = recordedGenerations.get(run) || new Set();
       if (generations.has(timestamp)) return;
+      const sourceDate = run.dataLoadDate ? new Date(run.dataLoadDate) : null;
+      if (sourceDate && !Number.isFinite(sourceDate.getTime())) throw new Error('PHMSA report Data Load date is invalid.');
+      const dataLoadDate = sourceDate ? formatDate(sourceDate) : 'Not recorded';
       generations.add(timestamp);
       recordedGenerations.set(run,generations);
       reports.unshift({
         id:nextId++,name:run.name || run.id,riskRunDate:run.date,
+        dataLoadName:run.dataLoadName || 'Not recorded',
+        dataLoadDate,
+        generatedBy:options.generatedBy || 'Not recorded',
         generatedAt:timestamp,generatedDate:formatDate(generatedAt),
         reportName:options.reportName || '',operators:[...(options.operators || [])]
       });
       reports.sort((a,b) => b.generatedAt-a.generatedAt || b.id-a.id);
     };
-    historyRows.filter(run => run.phmsaGeneratedAt).forEach(run => recordBaseline(run,new Date(run.phmsaGeneratedAt)));
+    historyRows.filter(run => run.phmsaGeneratedAt).forEach(run => recordBaseline(run,new Date(run.phmsaGeneratedAt),{generatedBy:run.phmsaGeneratedBy}));
     const rows = () => {
-      const visible = reports.filter(report => [report.name,report.reportName,report.riskRunDate,report.generatedDate].join(' ').toLowerCase().includes(search.trim().toLowerCase()));
+      const visible = reports.filter(report => [report.dataLoadName,report.reportName,report.dataLoadDate,report.generatedDate,report.generatedBy].join(' ').toLowerCase().includes(search.trim().toLowerCase()));
       return visible.length ? visible.map(report => `<tr data-phmsa-report-row="${report.id}">
-        <td class="lh-assessment-baseline"><span class="lh-assessment-name">${escapeHtml(report.name)}</span>${report.reportName ? `<small>Report: ${escapeHtml(report.reportName)}</small>` : ''}</td>
-        <td>${escapeHtml(report.riskRunDate)}</td><td>${escapeHtml(report.generatedDate)}</td>
-        <td><button class="lh-button" type="button" data-phmsa-export="${report.id}" aria-label="Export PHMSA report for ${escapeHtml(report.name)}">Export</button></td>
-      </tr>`).join('') : '<tr><td colspan="4">No generated PHMSA reports match the search.</td></tr>';
+        <td class="lh-assessment-baseline"><span class="lh-assessment-name">${escapeHtml(report.dataLoadName)}</span>${report.reportName ? `<small>Report: ${escapeHtml(report.reportName)}</small>` : ''}</td>
+        <td>${escapeHtml(report.dataLoadDate)}</td><td>${escapeHtml(report.generatedDate)}</td>
+        <td>${escapeHtml(report.generatedBy)}</td>
+        <td><button class="lh-button" type="button" data-phmsa-export="${report.id}" aria-label="Export PHMSA report for ${escapeHtml(report.dataLoadName)}">Export</button></td>
+      </tr>`).join('') : '<tr><td colspan="5">No generated PHMSA reports match the search.</td></tr>';
     };
-    const screen = () => `<section class="lh-assessments lh-phmsa-report" aria-label="PHMSA report history">
+    const screen = ({canGenerate = false,canStart = false,generating = false,error = ''} = {}) => `<section class="lh-assessments lh-phmsa-report" aria-label="PHMSA report history">
       <div class="lh-assessment-toolbar">
+        ${canGenerate ? `<button class="lh-button primary lh-phmsa-generate" type="button" data-job-execute aria-busy="${generating}" ${generating || !canStart ? 'disabled' : ''}${!canStart ? ' aria-describedby="lh-phmsa-execution-unavailable"' : ''}>${generating ? '<span class="lh-in-progress-spinner" aria-hidden="true"></span>Generating PHMSA Report' : 'Generate PHMSA Report'}</button>` : ''}
         <div class="lh-phmsa-report-notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v7m0-12v2"/></svg><span>The values presented in this report are subject to verification. Please consult with JANA prior to making any decisions based on this information.</span></div>
         <input class="lh-input" type="search" placeholder="Search reports" aria-label="Search PHMSA reports" data-phmsa-report-search value="${escapeHtml(search)}">
       </div>
+      ${canGenerate && !canStart ? '<p id="lh-phmsa-execution-unavailable" role="status">Complete a Risk Assessment before generating a report.</p>' : ''}
+      ${canGenerate && error ? `<p class="lh-run-field-error" role="alert">${escapeHtml(error)}</p>` : ''}
       <div class="lh-assessment-table-wrap"><table class="lh-assessment-table lh-phmsa-report-table" aria-label="Generated PHMSA reports">
-        <colgroup><col style="width:32%"><col style="width:26%"><col style="width:28%"><col style="width:14%"></colgroup>
-        <thead><tr><th scope="col">Model Run Name</th><th scope="col">Risk Run Date</th><th scope="col">PHMSA Baseline Generated</th><th scope="col">Export</th></tr></thead>
+        <colgroup><col style="width:32%"><col style="width:20%"><col style="width:22%"><col style="width:16%"><col style="width:10%"></colgroup>
+        <thead><tr><th scope="col">Data Load Name</th><th scope="col">Data Load Date</th><th scope="col">PHMSA Generated Date</th><th scope="col">Generated By</th><th scope="col">Export</th></tr></thead>
         <tbody>${rows()}</tbody>
       </table></div>
       <dialog class="lh-assessment-dialog lh-phmsa-export-dialog" data-phmsa-export-dialog aria-labelledby="lh-phmsa-export-title">
@@ -67,7 +77,7 @@ window.lhPhmsaReports = {
       const open = report => {
         activeReport = report;
         dialog.querySelector('[data-phmsa-export-context]').innerHTML = [
-          ['Model Run Name',report.name],['Risk Run Date',report.riskRunDate],['PHMSA Baseline Generated',report.generatedDate]
+          ['Model Run Name',report.name],['Data Load Name',report.dataLoadName],['Data Load Date',report.dataLoadDate],['PHMSA Generated Date',report.generatedDate],['Generated By',report.generatedBy]
         ].map(([label,value]) => `<dt>${label}</dt><dd>${escapeHtml(value)}</dd>`).join('');
         controls.forEach(input => { input.checked = selectedOperators.includes(Number(input.dataset.phmsaExportOperator)); });
         dialog.showModal();
