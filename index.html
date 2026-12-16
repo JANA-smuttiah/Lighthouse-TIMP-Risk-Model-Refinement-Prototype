@@ -3776,6 +3776,38 @@
     .lh-modal-body { padding: 24px; }
     .lh-modal-footer { padding: 16px 24px; border-top: 1px solid #d1d3d4; background: #fff; }
 
+    #lh-release-welcome {
+      width: min(640px, calc(100vw - 32px));
+      max-width: none;
+      max-height: calc(100dvh - 32px);
+      box-sizing: border-box;
+      padding: 0;
+      overflow: auto;
+      border: 0;
+      border-radius: 8px;
+      background: #fff;
+      color: #231f20;
+      font: inherit;
+      box-shadow: 0 16px 64px #081a3259;
+    }
+    #lh-release-welcome::backdrop { background: #0f172a80; }
+    .lh-release-welcome-content { display: grid; grid-template-columns: 176px minmax(0,1fr); align-items: center; gap: 32px; padding: 48px 36px 36px; }
+    .lh-release-welcome-art { display: grid; place-items: center; padding: 12px 0; }
+    .lh-release-welcome-art img { display: block; width: 168px; max-width: 100%; height: auto; }
+    .lh-release-welcome-eyebrow { margin: 0 0 10px; color: #58595b; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    #lh-release-welcome h2 { margin: 0 0 16px; color: #1f355e; font-size: 28px; font-weight: 600; line-height: 1.2; }
+    #lh-release-welcome-description { margin: 0 0 24px; color: #58595b; font-size: 14px; line-height: 21px; }
+    #lh-release-welcome .lh-button { min-height: 40px; padding: 8px 24px; font-size: 14px; }
+    .lh-release-welcome-close { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: #58595b; font-size: 26px; line-height: 1; cursor: pointer; }
+    .lh-release-welcome-close:hover { color: #1f355e; background: #f2f3f4; }
+    .lh-release-welcome-close:focus-visible { outline: 2px solid #1f355e; outline-offset: 2px; }
+    @media (max-width: 520px) {
+      .lh-release-welcome-content { grid-template-columns: minmax(0,1fr); justify-items: center; gap: 20px; padding: 40px 24px 28px; text-align: center; }
+      .lh-release-welcome-art { width: 128px; padding: 8px; }
+      .lh-release-welcome-art img { width: 112px; }
+      #lh-release-welcome h2 { font-size: 24px; }
+    }
+
     #lh-ops-refinement .lh-modal[data-transfer-modal] {
       width: min(496px, calc(100vw - 48px));
       border: 0;
@@ -4518,31 +4550,58 @@
       .lh-f27q3-configuration .lh-profile-trigger { min-width: 44px; }
     }
     #lh-ops-refinement.lh-f27q3-configuration.lh-configuration-home-route .lh-tabs { display: none; }
-    #lh-ops-refinement.lh-f27q3-configuration.lh-configuration-home-route .lh-page-head { min-height: 80px; padding: 16px 32px; }
-    #lh-ops-refinement.lh-f27q3-configuration.lh-configuration-home-route .lh-page-head h1 { margin-top: 4px; font-size: 20px; line-height: 1.5; }
+    #lh-ops-refinement.lh-f27q3-configuration.lh-configuration-home-route:has(.lh-configuration-tab-panel.is-notifications) .lh-page-head { min-height: 68px; margin-bottom: 0; padding: 8px 32px; align-items: center; border-bottom: 1px solid #e4e5e6; }
+    #lh-ops-refinement.lh-f27q3-configuration.lh-configuration-home-route:has(.lh-configuration-tab-panel.is-notifications) .lh-page-head h1 { margin: 0; font-size: 16px; line-height: 22px; }
+    #lh-ops-refinement.lh-f27q3-configuration.lh-configuration-home-route:has(.lh-configuration-tab-panel.is-notifications) .lh-page-head .lh-eyebrow { font-size: 12px; line-height: 16px; letter-spacing: 0; }
+    #lh-ops-refinement.lh-f27q3-configuration.lh-configuration-home-route:has(.lh-configuration-tab-panel.is-notifications) .lh-page-tools { align-self: center; }
     #lh-ops-refinement.lh-f27q3-configuration.lh-configuration-home-route #lh-screen-host { width: 100%; max-width: none; padding: 0; }
     .lh-configuration-section-tabs { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0 32px; border-bottom: 1px solid #d1d3d4; background: #fff; }
     .lh-configuration-section-tabs .lh-tab { min-height: 40px; margin: 0; padding: 0 16px; border: 0; border-radius: 0; background: transparent; font-size: 14px; font-weight: 500; color: #a7a9ac; }
     .lh-configuration-section-tabs .lh-tab.is-active { color: #82acff; background: #fff; box-shadow: inset 0 -2px 0 #82acff; }
     .lh-f27q3-configuration .lh-configuration-tab-panel { padding: 0; }
     #lh-ops-refinement.lh-f27q3-configuration.lh-configuration-home-route .lh-configuration-tab-panel { padding: 56px 32px 48px; }
-    #lh-ops-refinement.lh-f27q3-configuration.lh-configuration-home-route .lh-configuration-tab-panel.is-notifications { padding-top: 24px; }
+    #lh-ops-refinement.lh-f27q3-configuration.lh-configuration-home-route .lh-configuration-tab-panel.is-notifications { padding: 16px 32px 48px; }
     .lh-configuration-tab-panel.is-notifications .lh-notification-tools { margin-top: 0; }
     .lh-f27q3-configuration .lh-configuration-tab-panel .lh-data-view-card-grid { gap: 16px; padding-top: 0; }
     .lh-f27q3-configuration .lh-configuration-card-wrap .lh-data-view-card { height: 54px; font-size: 14px; }
     .lh-f27q3-configuration .lh-configuration-update { font-size: 9px; }
     .lh-configuration-subheading { margin: 24px 0 16px; font-size: 16px; font-weight: 500; }
-    .lh-notification-tools { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr)); gap: 16px; margin-top: 24px; }
-    .lh-notification-tools > article { min-width: 0; padding: 24px; border-radius: 4px; background: #fff; box-shadow: 0 2px 4px #231f2026; }
-    .lh-notification-tools h3 { margin: 0 0 16px; font-size: 16px; }
-    .lh-notification-tools .lh-input { box-sizing: border-box; width: 100%; min-width: 0; }
-    .lh-notification-tools .lh-teams-notification-status small { overflow-wrap: anywhere; }
-    .lh-teams-notification-help-trigger { width: 32px; height: 32px; padding: 0; border: 1px solid var(--lh-navy); border-radius: 50%; color: var(--lh-navy); background: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    .lh-notification-tools { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin-top: 0; }
+    .lh-notification-tools > article { min-width: 0; min-height: 166px; padding: 18px; border-radius: 4px; background: #fff; box-shadow: 0 2px 6px #231f2026; }
+    .lh-notification-tools h3 { margin: 0 0 10px; color: #82acff; font-size: 12px; font-weight: 600; line-height: 16px; }
+    .lh-notification-tools .lh-field { gap: 4px; }
+    .lh-notification-tools .lh-teams-notification-field { padding-top: 0; border-top: 0; }
+    .lh-notification-tools .lh-field-label { color: #231f20; font-size: 11px; font-weight: 600; line-height: 14px; letter-spacing: 0; text-transform: none; }
+    .lh-notification-tools .lh-input { box-sizing: border-box; width: 100%; min-width: 0; height: 31px; min-height: 31px; padding: 6px 10px; border-color: #d1d3d4; border-radius: 2px; font-size: 11px; }
+    .lh-notification-tools .lh-input[readonly] { color: #808285; background: #f1f2f3; text-overflow: ellipsis; }
+    .lh-notification-tools .lh-help { color: #808285; font-size: 10px; line-height: 14px; }
+    .lh-notification-tools .lh-teams-notification-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+    #lh-ops-refinement .lh-notification-tools .lh-button.small { box-sizing: border-box; height: 24px; min-height: 24px; padding: 3px 16px; border-radius: 3px; font-size: 11px; font-weight: 600; line-height: 14px; }
+    #lh-ops-refinement .lh-notification-tools .lh-button.primary { border-color: #1f355e; background: #1f355e; }
+    .lh-teams-notification-help-trigger { display: grid; width: 20px; height: 20px; padding: 0; place-items: center; border: 1px solid #a7a9ac; border-radius: 50%; color: #808285; background: #fff; font: inherit; font-size: 12px; font-weight: 600; line-height: 1; cursor: pointer; }
     .lh-teams-notification-help-trigger:hover { background: #f2f3f4; }
-    #lh-ops-refinement .lh-modal.lh-teams-notification-help { box-sizing: border-box; width: min(640px,calc(100vw - 32px)); padding: 0; border: 0; color: #231f20; }
+    #lh-ops-refinement .lh-modal.lh-teams-notification-help { box-sizing: border-box; width: min(585px,calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 20px 24px; border: 0; border-radius: 4px; color: #231f20; box-shadow: 0 4px 12px #231f2033; }
     .lh-teams-notification-help::backdrop { background: rgba(20,46,83,.6); }
-    .lh-teams-notification-help ol { margin: 0; padding-left: 24px; }
-    .lh-teams-notification-help li + li { margin-top: 12px; }
+    .lh-teams-notification-help .lh-modal-head { min-height: 0; padding: 0; border: 0; background: transparent; }
+    .lh-teams-notification-help .lh-modal-head h2 { margin: 0; color: #231f20; font-size: 18px; line-height: 24px; }
+    .lh-teams-notification-help .lh-modal-head .lh-modal-close { display: none; }
+    .lh-teams-notification-help .lh-modal-body { padding: 12px 0 0; font-size: 11px; line-height: 16px; }
+    .lh-teams-notification-help ol { margin: 0; padding-left: 16px; }
+    .lh-teams-notification-help li + li { margin-top: 8px; }
+    .lh-teams-notification-help .lh-modal-body p { margin: 12px 0 4px; font-size: inherit; line-height: inherit; }
+    .lh-teams-notification-help .lh-modal-body a { color: #82acff; font-size: 11px; }
+    .lh-teams-notification-help .lh-modal-footer { justify-content: flex-end; margin-top: 16px; padding: 0; border: 0; }
+    #lh-ops-refinement .lh-teams-notification-help .lh-modal-footer .lh-button { min-height: 24px; padding: 3px 8px; border: 0; color: #1f355e; background: transparent; font-size: 11px; font-weight: 600; }
+    #lh-ops-refinement .lh-teams-notification-help .lh-modal-footer .lh-button:hover { background: #f2f3f4; }
+    @media (max-width: 1100px) {
+      .lh-notification-tools { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 600px) {
+      .lh-notification-tools { grid-template-columns: minmax(0,1fr); }
+      .lh-notification-tools > article { min-height: 0; }
+      #lh-ops-refinement.lh-f27q3-configuration.lh-configuration-home-route:has(.lh-configuration-tab-panel.is-notifications) .lh-page-head { padding-right: 16px; padding-left: 16px; }
+      #lh-ops-refinement.lh-f27q3-configuration.lh-configuration-home-route .lh-configuration-tab-panel.is-notifications { padding-right: 16px; padding-left: 16px; }
+    }
     .lh-configuration-card-wrap .lh-data-view-card {
       height: 54px;
       padding-right: 42px;
@@ -4617,24 +4676,6 @@
       display: flex;
       gap: 8px;
       margin-top: 8px;
-    }
-    .lh-teams-notification-status {
-      padding: 10px 12px;
-      border: 1px solid #b7d9c7;
-      background: #f4faf7;
-    }
-    .lh-teams-notification-status strong,
-    .lh-teams-notification-status small {
-      display: block;
-    }
-    .lh-teams-notification-status strong {
-      color: #24563a;
-      font-size: 12px;
-    }
-    .lh-teams-notification-status small {
-      margin-top: 3px;
-      color: #66736c;
-      font-size: 10px;
     }
     .lh-configuration-update {
       display: flex;
@@ -5063,13 +5104,39 @@
       .lh-validation-home .lh-lof-insights .lh-validation-dashboard-grid { grid-template-columns: minmax(0,1fr); }
     }
     .lh-lof-insights.lh-lof-dashboard-updated { --lh-lof-small-chart-height: 360px; --lh-lof-chart-gap: 20px; background: #fafafa; }
-    .lh-lof-analysis-layout { display: grid; grid-template-columns: minmax(0,1fr) 32px minmax(0,440px); gap: 8px; align-items: start; transition: grid-template-columns 240ms ease; }
-    .lh-lof-analysis-layout.is-sidebar-collapsed { grid-template-columns: minmax(0,1fr) 32px minmax(0,0px); }
-    .lh-lof-analysis-sidebar { box-sizing: border-box; min-width: 0; height: var(--lh-lof-overview-height,480px); overflow: auto; scrollbar-gutter: stable; padding: 4px 8px 8px 4px; opacity: 1; transform: translateX(0); transition: opacity 240ms ease, transform 240ms ease, visibility 0s; }
-    .is-sidebar-collapsed > .lh-lof-analysis-sidebar { opacity: 0; transform: translateX(24px); visibility: hidden; pointer-events: none; transition: opacity 240ms ease, transform 240ms ease, visibility 0s 240ms; }
-    .lh-lof-sidebar-toggle { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 32px; height: var(--lh-lof-overview-height,480px); margin: 0; padding: 4px; border: 1px solid #d1d3d4; border-radius: 3px; background: #fff; color: #1f355e; cursor: pointer; }
-    .lh-lof-sidebar-toggle:hover { background: #f2f6ff; }
-    .lh-lof-sidebar-toggle:focus-visible { outline: 2px solid #82acff; outline-offset: 2px; }
+    .lh-lof-analysis-layout { position: relative; display: block; min-height: var(--lh-lof-overview-height,480px); }
+    .lh-lof-analysis-sidebar { position: fixed; z-index: 15; top: var(--lh-lof-summary-top,92px); right: 0; display: flex; flex-direction: column; box-sizing: border-box; width: calc(100vw / 3); height: calc(100dvh - var(--lh-lof-summary-top,92px)); min-width: 0; overflow: hidden; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #fff; box-shadow: -3px 0 12px #231f2026; opacity: 0; transform: translateX(24px); visibility: hidden; pointer-events: none; transition: opacity 180ms ease, transform 180ms ease, visibility 0s 180ms; }
+    .lh-lof-analysis-layout.is-summary-open > .lh-lof-analysis-sidebar { opacity: 1; transform: translateX(0); visibility: visible; pointer-events: auto; transition: opacity 180ms ease, transform 180ms ease, visibility 0s; }
+    .lh-lof-summary-head { position: sticky; z-index: 1; top: 0; display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 8px 0 24px; border-bottom: 1px solid #d1d3d4; background: #fff; color: #231f20; font-size: 14px; font-weight: 600; line-height: 21px; }
+    .lh-lof-summary-head strong { font-weight: 600; }
+    .lh-lof-summary-head button { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; border: 0; background: transparent; color: #231f20; cursor: pointer; }
+    .lh-lof-summary-head button svg { width: 16px; height: 16px; }
+    .lh-lof-summary-head button:hover { color: #1f355e; background: #f2f3f4; }
+    .lh-lof-summary-head button:focus-visible { outline: 2px solid #82acff; outline-offset: 1px; }
+    .lh-lof-summary-toggle { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; padding: 0 8px !important; color: #808285 !important; font-size: 12px !important; }
+    .lh-lof-summary-toggle:hover, .lh-lof-summary-toggle[aria-expanded="true"] { color: #1f355e !important; background: #f2f3f4 !important; }
+    .lh-lof-summary-toggle svg { width: 13px; height: 13px; }
+    .lh-validation-detail-open { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin: 0 0 0 8px; padding: 0; border: 0; border-radius: 2px; background: transparent; color: #808285; cursor: pointer; vertical-align: middle; }
+    .lh-validation-detail-open svg { width: 12px; height: 12px; }
+    .lh-validation-detail-open:hover { color: #1f355e; background: #f2f3f4; }
+    .lh-validation-detail-open:focus-visible { outline: 2px solid #82acff; outline-offset: 1px; }
+    .lh-lof-insights.lh-lof-dashboard-updated { --lh-lof-small-chart-height: 236px; --lh-lof-chart-gap: 12px; background: #fff; }
+    .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-sidebar-content.lh-validation-dashboard-grid { grid-template-columns: minmax(0,1fr); grid-template-rows: auto; gap: 10px; padding: 0 8px 8px; align-content: start; }
+    .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-sidebar-content.lh-validation-dashboard-grid > figure:nth-child(n) { grid-column: 1; grid-row: auto; }
+    .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-sidebar-content.lh-validation-dashboard-grid > figure { height: var(--lh-lof-small-chart-height); box-shadow: none; border: 1px solid #e4e5e6; }
+    .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-sidebar-content.lh-validation-dashboard-grid > figure > figcaption { min-height: 32px; padding: 4px 10px; }
+    .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-overview-stats { grid-template-columns: minmax(0,1fr); gap: 0; padding: 0 8px; }
+    .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-stat { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; padding: 5px 4px; border: 0; border-bottom: 1px solid #dfe1e3; border-radius: 0; box-shadow: none; }
+    .lh-lof-dashboard-updated .lh-lof-stat-label { flex: 0 0 auto; color: #414042; font-size: 9px; font-weight: 500; line-height: 14px; text-transform: none; }
+    .lh-lof-dashboard-updated .lh-lof-stat-value, .lh-lof-dashboard-updated .lh-lof-stat-value.is-run, .lh-lof-dashboard-updated .lh-lof-stat-value.is-bounds, .lh-lof-dashboard-updated .lh-lof-stat-value.is-period { margin: 0; color: #414042; font-size: 9px; font-weight: 500; line-height: 14px; text-align: right; }
+    .lh-lof-dashboard-updated .lh-lof-stat-value.is-bounds { display: flex; flex-wrap: nowrap; gap: 0 6px; }
+    .lh-lof-dashboard-updated .lh-lof-stat small { display: inline; margin-left: 4px; color: #808285; font-size: 8px; line-height: 12px; }
+    .lh-lof-dashboard-updated .lh-lof-stat-periods { display: contents; }
+    .lh-lof-dashboard-updated .lh-lof-stat-periods > div { display: contents; white-space: normal; }
+    .lh-lof-dashboard-updated .lh-lof-stat-periods > div + div::before { display: none; }
+    .lh-lof-dashboard-updated .lh-lof-stat-periods .lh-lof-stat-label { display: none; }
+    .lh-lof-dashboard-updated .lh-lof-stat-periods .is-period { display: inline; font-size: 9px; }
+    .lh-lof-dashboard-updated .lh-validation-home .lh-lof-stat[data-lof-stat="pending"] > strong { color: #414042; }
     .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-validation-dashboard-grid:has(> .lh-validation-side-table) { grid-template-columns: minmax(0,1fr); grid-template-rows: auto; min-height: 0; height: auto; gap: 0; align-content: start; }
     .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-sidebar-content.lh-validation-dashboard-grid { grid-template-columns: minmax(0,1fr); grid-template-rows: auto; gap: 16px; align-content: start; }
     .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-sidebar-content.lh-validation-dashboard-grid > figure:nth-child(n) { grid-column: 1; grid-row: auto; }
@@ -5099,6 +5166,8 @@
     .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated figure:not(.lh-validation-side-table) .lh-validation-chart-head > span { flex: 1; min-width: 0; font-size: 11px; line-height: 16px; }
     .lh-validation-home .lh-lof-dashboard-updated figure:not(.lh-validation-side-table) .lh-validation-chart-controls { flex-shrink: 0; flex-wrap: nowrap; gap: 4px; }
     .lh-validation-home .lh-lof-dashboard-updated figure:not(.lh-validation-side-table) .lh-validation-chart-controls select { width: clamp(100px,10vw,174px); min-width: 0; }
+    .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-phmsa-benchmark-comparison > figcaption { margin-bottom: 0; }
+    .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-phmsa-benchmark-comparison .lh-validation-chart-controls select { width: clamp(100px,8.7vw,118px); max-width: 118px; }
     .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated figure:not(.lh-validation-side-table) .lh-validation-fixed-axes .lh-validation-bars svg { margin-block: 0; }
     .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-sidebar-content :is([data-validation-chart="mileage"],[data-validation-chart="failure-density"]) :is(.lh-validation-bars,.lh-validation-x-axis) { overflow: hidden; scrollbar-gutter: auto; }
     .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-sidebar-content :is([data-validation-chart="mileage"],[data-validation-chart="failure-density"]) .lh-validation-bars svg { height: 100%; }
@@ -5114,6 +5183,8 @@
     .lh-lof-threat-table { width: 100%; min-width: calc(900px + (var(--lh-lof-run-count) - 1)*80px); border-collapse: collapse; table-layout: fixed; color: #231f20; font-size: 12px; }
     .lh-lof-threat-table th { height: 40px; background: #f2f3f4; font-size: 11px; font-weight: 500; text-align: left; }
     .lh-lof-threat-table th, .lh-lof-threat-table td { box-sizing: border-box; padding: 0 10px; border-bottom: 1px solid #dfe1e3; vertical-align: middle; overflow-wrap: anywhere; }
+    .lh-lof-threat-series-heading { display: inline-flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; }
+    .lh-lof-threat-series-heading i { width: 8px; height: 8px; flex-shrink: 0; border-radius: 1px; background: var(--lh-series-color); }
     .lh-lof-threat-table .lh-lof-bars-cell { padding: 0; }
     .lh-lof-threat-table td { height: 50px; }
     .lh-lof-threat-table .lh-lof-threat-name { display: flex; align-items: center; gap: 2px; padding-left: 6px; }
@@ -5157,15 +5228,12 @@
     .lh-lof-comments-panel textarea { box-sizing: border-box; width: 100%; min-height: 62px; max-height: 160px; padding: 10px; resize: vertical; border: 1px solid #d1d3d4; font: inherit; }
     .lh-lof-comments-panel form > button { display: block; margin: 8px 0 0 auto; }
     .lh-lof-dashboard-updated [data-lof-export-plot] { display: none; }
-    @container (max-width: 800px) {
-      .lh-lof-analysis-layout { position: relative; grid-template-columns: minmax(0,1fr) 32px; }
-      .lh-lof-analysis-layout.is-sidebar-collapsed { grid-template-columns: minmax(0,1fr) 32px; }
-      .lh-lof-analysis-sidebar { position: absolute; z-index: 4; top: 0; right: 48px; width: min(440px,calc(100% - 48px)); background: #fafafa; box-shadow: -3px 0 12px #231f2026; }
+    @media (max-width: 800px) {
+      .lh-lof-analysis-sidebar { width: min(360px,100vw); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .lh-lof-analysis-layout,
       .lh-lof-analysis-sidebar,
-      .is-sidebar-collapsed > .lh-lof-analysis-sidebar { transition: none; }
+      .lh-lof-analysis-layout.is-summary-open > .lh-lof-analysis-sidebar { transition: none; }
     }
     @container (max-width: 600px) {
       .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-overview-stats { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
@@ -5764,7 +5832,8 @@
     .lh-lof-insights figure:not(.lh-validation-side-table) .lh-validation-chart-legend button { flex: 1 1 0; min-width: 0; white-space: nowrap; }
     .lh-lof-insights figure:not(.lh-validation-side-table) .lh-validation-chart-legend button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     [data-validation-drill-target] { cursor: pointer; }
-    .lh-validation-chart-head > span:has(.lh-validation-drill-back) { display: inline-flex; align-items: center; gap: 8px; }
+    .lh-validation-chart-head > span:has(.lh-validation-drill-back),
+    .lh-validation-chart-head > span:has(.lh-validation-detail-open) { display: inline-flex; align-items: center; gap: 8px; }
     .lh-validation-drill-back { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 28px; height: 28px; padding: 4px; border: 0; border-radius: 2px; background: transparent; color: #1f355e; cursor: pointer; }
     .lh-validation-drill-back:hover { background: #82acff1a; }
     .lh-validation-drill-back:focus-visible { outline: 2px solid #1f355e; outline-offset: 2px; }
@@ -5918,6 +5987,25 @@
         grid-template-columns: minmax(0,1fr);
       }
     }
+    .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-analysis-sidebar .lh-lof-sidebar-content { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; align-content: start; grid-template-rows: none; grid-auto-rows: max-content; gap: 16px; padding: 16px 12px 24px; }
+    .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-analysis-sidebar .lh-lof-run-overview { min-width: 0; min-height: 0; height: auto; align-self: start; }
+    .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-analysis-sidebar .lh-lof-overview-stats { grid-template-columns: minmax(0,1fr); grid-auto-rows: minmax(0,auto); gap: 0; padding: 0 12px; align-content: start; }
+    .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-sidebar-content.lh-validation-dashboard-grid > figure:nth-child(n) { height: 304px; min-width: 0; }
+    .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-sidebar-content.lh-validation-dashboard-grid > figure > figcaption { display: flex; align-items: center; min-height: 38px; padding: 4px 16px; }
+    .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-sidebar-content .lh-validation-chart-menu summary { height: 26px; padding: 0 6px; font-size: 18px; line-height: 26px; }
+    .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-sidebar-content.lh-validation-dashboard-grid > figure:not(.lh-validation-side-table) > .lh-validation-fixed-axes { flex: 1; min-height: 0; height: auto; padding: 16px 12px 0; }
+    .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-sidebar-content.lh-validation-dashboard-grid > figure .lh-validation-chart-legend { flex-shrink: 0; min-height: 42px; padding: 8px 12px; }
+    .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-analysis-sidebar .lh-lof-stat { box-sizing: border-box; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); align-items: center; gap: 12px; min-width: 0; min-height: 32px; padding: 5px 0; border: 0; border-bottom: 1px solid #d1d3d4; border-radius: 0; box-shadow: none; }
+    .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-analysis-sidebar .lh-lof-stat-label,
+    .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-analysis-sidebar .lh-lof-stat-value { min-width: 0; margin: 0; color: #231f20; font-size: 14px; font-weight: 400; line-height: 21px; text-align: left; text-transform: none; overflow-wrap: anywhere; }
+    .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-analysis-sidebar [data-lof-stat="run"] { align-items: start; }
+    .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-analysis-sidebar .lh-lof-stat-value.is-run { display: grid; grid-template-columns: minmax(0,1fr); gap: 0; max-width: none; white-space: normal; }
+    .lh-lof-run-name { min-width: 0; }
+    .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-analysis-sidebar .lh-lof-stat-value.is-bounds { display: flex; flex-direction: row; flex-wrap: wrap; gap: 0 8px; }
+    .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-analysis-sidebar .lh-lof-stat-value.is-bounds > span { white-space: nowrap; }
+    .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-analysis-sidebar .lh-lof-stat small { display: block; margin: 0; color: #a7a9ac; font-size: 14px; font-weight: 400; line-height: 21px; white-space: normal; }
+    .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-sidebar-content.lh-validation-dashboard-grid > figure.lh-phmsa-benchmark-comparison:not(.lh-validation-side-table) > .lh-validation-fixed-axes { padding: 8px 12px 0; }
+    .lh-validation-home .lh-lof-insights.lh-lof-dashboard-updated .lh-lof-sidebar-content.lh-validation-dashboard-grid > .lh-phmsa-benchmark-comparison .lh-validation-chart-legend { min-height: 32px; padding: 4px 20px 2px; }
   </style>
 
   <style>
@@ -5953,8 +6041,24 @@
     #lh-ops-refinement.lh-user-guide-route .lh-actions { display: none; }
     #lh-ops-refinement.lh-user-guide-route #lh-screen-host { width: 100%; max-width: none; padding: 0; }
     .lh-user-guide-frame { display: block; width: 100%; height: calc(100vh - 172px); min-height: 480px; border: 0; }
-    .lh-profile-menu .lh-profile-version { display: block; min-height: 0; padding: 9px 16px; color: #9a9fa8; background: #f7f8fa; font-size: 12px; line-height: 18px; text-decoration: none; }
-    .lh-profile-menu .lh-profile-version:hover, .lh-profile-menu .lh-profile-version:focus-visible { color: #001b3f; background: #ebf1ff; }
+    .lh-release-about-trigger { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 6px; border: 0; border-radius: 4px; background: transparent; color: #1f355e; cursor: pointer; }
+    .lh-release-about-trigger svg { width: 24px; height: 24px; }
+    .lh-release-about-trigger:hover { background: #ebf1ff; }
+    .lh-release-about-trigger:focus-visible { outline: 2px solid #82acff; outline-offset: 2px; }
+    .lh-release-about-drawer { width: calc(100% - var(--lh-release-about-left,252px)); }
+    .lh-release-about-drawer.is-open { opacity: 1; transform: translateX(0); visibility: visible; pointer-events: auto; transition: opacity 180ms ease, transform 180ms ease, visibility 0s; }
+    .lh-release-about-content { flex: 1; min-height: 0; padding: 16px 24px 24px; overflow-y: auto; overscroll-behavior: contain; color: #231f20; font-size: 16px; line-height: 1.8; }
+    .lh-release-about-content section + section { margin-top: 24px; }
+    .lh-release-about-content h3 { margin: 0 0 16px; color: #001b3f; font-size: 20px; font-weight: 600; line-height: 1.5; }
+    .lh-release-about-content p { margin: 0 0 16px; }
+    .lh-release-about-content ul { padding-left: 24px; }
+    .lh-release-about-content li { margin-bottom: 8px; }
+    .lh-release-about-content .release-details { display: grid; grid-template-columns: minmax(0,1fr); gap: 4px; }
+    .lh-release-about-content .release-details dt { font-weight: 600; }
+    .lh-release-about-content .release-details dd { margin: 0 0 12px; overflow-wrap: anywhere; }
+    @media (max-width: 760px) { .lh-release-about-drawer { width: 100%; } }
+    @media (prefers-reduced-motion: reduce) { .lh-release-about-drawer.is-open { transition: none; } }
+    .lh-profile-menu .lh-profile-version { display: block; padding: 9px 16px; color: #9a9fa8; background: #f7f8fa; font-size: 12px; line-height: 18px; }
     #lh-ops-refinement.lh-phmsa-report-route .lh-page-head { min-height: 124px; }
     #lh-ops-refinement.lh-phmsa-report-route .lh-page-tools { display: none; }
     #lh-ops-refinement.lh-phmsa-progress-route #lh-screen-host { width: 100%; max-width: none; padding: 0; }
@@ -5986,7 +6090,6 @@
     .lh-phmsa-export-dialog input { width: 16px; height: 16px; accent-color: #82acff; }
     .lh-phmsa-export-dialog footer .lh-button { min-width: 96px; border-radius: 3px; }
     .lh-phmsa-report .lh-assessment-toolbar { align-items: center; flex-wrap: wrap; gap: 16px; }
-    .lh-phmsa-report .lh-assessment-toolbar input { flex: 0 0 230px; }
     .lh-phmsa-generate { flex-shrink: 0; min-width: 260px; }
     .lh-phmsa-report-notice { display: flex; flex: 1 1 400px; align-items: flex-start; gap: 14px; padding: 12px 16px; border: 1px solid #377ef6; border-radius: 3px; color: #377ef6; font-size: 12px; line-height: 18px; }
     .lh-phmsa-report-notice svg { flex: 0 0 19px; width: 19px; height: 19px; }
@@ -6084,9 +6187,10 @@
         <div class="lh-profile-menu" id="lh-profile-menu" role="menu" aria-label="User menu">
           <button class="lh-profile-option" type="button" role="menuitem" data-profile-configuration hidden>Configuration</button>
           <a class="lh-profile-option" role="menuitem" href="?module=user-guide&amp;view=run" data-user-guide>User Guide</a>
+          <a class="lh-profile-option" role="menuitem" href="?module=release-notes&amp;view=run" data-release-notes>Release Notes</a>
           <button class="lh-profile-option" type="button" role="menuitem" data-toast="Documents preview is not available in this prototype.">Documents</button>
           <button class="lh-profile-option" type="button" role="menuitem" data-toast="Logout requested.">Logout</button>
-          <a class="lh-profile-option lh-profile-version" role="menuitem" href="?module=release-notes&amp;view=run" data-release-notes>App Version 27.1.0</a>
+          <div class="lh-profile-version" role="presentation">App Version 27.1.0</div>
         </div>
       </div>
     </div>
@@ -6097,7 +6201,7 @@
       <div class="lh-page-head">
         <div><div class="lh-eyebrow" id="lh-eyebrow">Configuration</div><h1 id="lh-page-title">Data Load</h1><p id="lh-page-subtitle" hidden></p></div>
         <div class="lh-page-tools">
-          <button class="lh-teams-notification-help-trigger" id="lh-teams-notification-help-trigger" type="button" aria-label="Help: get a Teams notification link" aria-haspopup="dialog" aria-controls="lh-teams-notification-help" title="How to get a Teams notification link" hidden>?</button>
+          <button class="lh-teams-notification-help-trigger" id="lh-teams-notification-help-trigger" type="button" aria-label="Information: how to get a Teams notification link" aria-haspopup="dialog" aria-controls="lh-teams-notification-help" title="How to get a Teams notification link" hidden>i</button>
           <div class="lh-actions"><button class="lh-button" type="button" id="lh-reset-config-progress" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 5.5A6 6 0 1 0 14 9"/><path d="M10.5 5.5h3v-3"/></svg>Reset Checkmarks</button><button class="lh-button" type="button" data-page-action="save" data-toast="View saved for the Operations team.">Save view</button><button class="lh-button" type="button" data-page-action="export" data-toast="Export package prepared with tables, charts, and issue references.">Export</button><button class="lh-button primary" type="button" id="lh-primary-action">Start data transfer</button></div>
         </div>
       </div>
@@ -6129,6 +6233,18 @@
   <div class="lh-toast-viewport" id="lh-toast-viewport"><div class="lh-toast" id="lh-toast" role="status" aria-live="polite" aria-atomic="true"></div></div>
 
   <dialog id="lh-asset-selection" aria-labelledby="lh-asset-selection-title"></dialog>
+  <dialog id="lh-release-welcome" aria-labelledby="lh-release-welcome-title" aria-describedby="lh-release-welcome-description">
+    <button class="lh-release-welcome-close" type="button" data-release-welcome-close aria-label="Close welcome dialog">&times;</button>
+    <div class="lh-release-welcome-content">
+      <div class="lh-release-welcome-art"><img src="./release-notes/jana-owl.png" width="400" height="575" alt="JANA owl"></div>
+      <div>
+        <p class="lh-release-welcome-eyebrow">Lighthouse TIMP</p>
+        <h2 id="lh-release-welcome-title">Welcome to version 27.1</h2>
+        <p id="lh-release-welcome-description">View the release notes for updates and version information.</p>
+        <button class="lh-button primary" type="button" data-release-welcome-notes autofocus>View release notes</button>
+      </div>
+    </div>
+  </dialog>
   <script src="cof-workbook-data.js"></script>
   <script src="cof-worksheet-tables.js"></script>
   <script src="cof-dashboard.js"></script>
@@ -6190,7 +6306,55 @@
             ? params.get('extract') === 'cof' ? 'cof-refinement' : 'lof-refinement'
             : 'loaded-data';
       let planPhase = ['1','2','3'].includes(params.get('phase')) ? params.get('phase') : params.get('horizon') === '6' ? '3' : '1';
+      const welcomeDialog = root.querySelector('#lh-release-welcome');
+      let welcomeShown = moduleName === 'release-notes';
+      const showReleaseWelcome = () => {
+        if (planPhase !== '2') {
+          if (welcomeDialog.open) welcomeDialog.close();
+          return;
+        }
+        if (welcomeShown) return;
+        welcomeShown = true;
+        welcomeDialog.showModal();
+      };
+      welcomeDialog.querySelector('[data-release-welcome-close]').addEventListener('click',() => welcomeDialog.close());
+      welcomeDialog.querySelector('[data-release-welcome-notes]').addEventListener('click',() => {
+        welcomeDialog.close();
+        root.querySelector('[data-release-notes]').click();
+      });
+      welcomeDialog.addEventListener('close',() => {
+        if (moduleName === 'release-notes') return;
+        title.setAttribute('tabindex','-1');
+        title.focus({preventScroll:true});
+      });
       const configurationProgressStorageKey = 'lighthouse-timp-f27q3-configuration-progress';
+      const positionReleaseAbout = () => {
+        const drawer = root.querySelector('[data-release-about-drawer]');
+        if (drawer) drawer.style.setProperty('--lh-lof-summary-top',`${Math.max(0,root.querySelector('.lh-topbar').getBoundingClientRect().bottom)}px`);
+      };
+      window.addEventListener('resize',positionReleaseAbout);
+      window.addEventListener('scroll',positionReleaseAbout,{passive:true});
+      window.addEventListener('message',event => {
+        const frame = host.querySelector('.lh-user-guide-frame');
+        const button = root.querySelector('[data-release-about]');
+        if (!frame || !button || event.source !== frame.contentWindow) return;
+        if (event.origin !== (location.protocol === 'file:' ? 'null' : location.origin)) return;
+        const type = event.data?.type;
+        if (['lh-release-about-ready','lh-release-about-layout'].includes(type) && Number.isFinite(event.data.contentLeft) && event.data.contentLeft >= 0) {
+          const drawer = root.querySelector('[data-release-about-drawer]');
+          drawer?.style.setProperty('--lh-release-about-left',`${Math.max(0,frame.getBoundingClientRect().left + event.data.contentLeft)}px`);
+        }
+        if (type === 'lh-release-about-ready' && typeof event.data.html === 'string') {
+          const content = root.querySelector('[data-release-about-content]');
+          if (!content) return;
+          content.innerHTML = event.data.html;
+          button.disabled = false;
+        }
+        if (type === 'lh-release-about-error') {
+          button.disabled = true;
+          showToast('About Lighthouse TIMP could not be loaded. Reload the page to try again.');
+        }
+      });
       const configurationUpdatesStorageKey = 'lighthouse-timp-f27q3-configuration-updates';
       const teamsNotificationStorageKey = 'lighthouse-timp-f27q3-teams-notifications';
       const configurationCurrentUser = 'Shaki Muttiah';
@@ -6375,28 +6539,35 @@
         return `<div class="lh-modal-backdrop" data-model-cancel-backdrop>
           <section class="lh-modal" role="dialog" aria-modal="true" aria-labelledby="lh-model-cancel-title" aria-describedby="lh-model-cancel-description" data-model-cancel-modal>
             <header class="lh-modal-head"><h2 id="lh-model-cancel-title">Cancel ${state.label}</h2></header>
-            <div class="lh-modal-body"><p id="lh-model-cancel-description">Are you sure you want to cancel <strong>${escapeHtml(state.run.name)}</strong>? ${modelCancelTarget === 'risk' ? 'Steps' : 'The step'} in progress will be marked Canceled. Completed steps will remain unchanged and queued steps will not start.</p></div>
+            <div class="lh-modal-body"><p id="lh-model-cancel-description">Are you sure you want to cancel <strong>${escapeHtml(state.run.name)}</strong>? ${modelCancelTarget === 'lof' ? 'The LoF run will be marked Canceled. Any CoF run currently in progress will also be canceled.' : `${modelCancelTarget === 'risk' ? 'Steps' : 'The step'} in progress will be marked Canceled. Completed steps will remain unchanged, and queued steps will not start.`}</p></div>
             <footer class="lh-modal-footer"><button class="lh-button" type="button" data-model-cancel-close>Keep Running</button><button class="lh-button primary" type="button" data-model-cancel-confirm>Cancel Run</button></footer>
           </section>
         </div>`;
       };
-      function cancelModelRun() {
-        const state = modelProgressState(modelCancelTarget);
-        modelCancelTarget = '';
-        if (!modelRunCancelable(state)) {
-          render();
-          return;
-        }
+      const cancelModelRunState = (state,canceledAt = Date.now()) => {
+        if (!modelRunCancelable(state)) return false;
         clearInterval(state.run.timerId);
         state.run.timerId = null;
-        state.run.stoppedAt = Date.now();
+        state.run.stoppedAt = canceledAt;
         state.run.canceledByUser = true;
         if (state.run.historyRow) {
           state.run.historyRow.status = 'Canceled';
           state.run.historyRow.durationMinutes = Math.floor(state.snapshot.elapsedMs / 60000);
         }
+        return true;
+      };
+      function cancelModelRun() {
+        const target = modelCancelTarget;
+        const state = modelProgressState(target);
+        modelCancelTarget = '';
+        const canceledAt = Date.now();
+        if (!cancelModelRunState(state,canceledAt)) {
+          render();
+          return;
+        }
+        const cofCanceled = target === 'lof' && cancelModelRunState(modelProgressState('cof'),canceledAt);
         render();
-        showToast(`${state.label} canceled.`,{tone:'warning'});
+        showToast(`${state.label}${cofCanceled ? ' and CoF' : ''} canceled.`,{tone:'warning'});
         requestAnimationFrame(() => host.querySelector('[data-model-cancel]')?.focus());
       }
       const showPipelineLockAlert = (active,requestedLabel) => {
@@ -7146,6 +7317,12 @@
         `);
       };
 
+      const factorDataViewCard = name => {
+        const key = Object.keys(lofFactorNames).find(item => factorViewName(item) === name);
+        return key
+          ? `<button class="lh-data-view-card" type="button" data-loaded-view-name="${name.toLowerCase()}" data-factor-view="lof" data-factor-key="${key}" data-factor-view-name="${name.toLowerCase()}" title="${name}"><span>${name}</span></button>`
+          : `<button class="lh-data-view-card" type="button" data-loaded-view-name="${name.toLowerCase()}" data-toast="${name} data view opened."><span>${name}</span></button>`;
+      };
       const dataViewCatalog = (groups,searchLabel,riskResults = false,previewOnly = false) => `<div class="lh-screen lh-data-views-list">
         <div class="lh-data-views-controls">
           <label class="lh-catalog-search"><input type="search" placeholder="Search" aria-label="Search ${searchLabel}" data-loaded-view-search/><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3a6.5 6.5 0 1 0 3.98 11.64L19.85 21 21 19.85l-6.36-6.37A6.5 6.5 0 0 0 9.5 3Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg></label>
@@ -7154,7 +7331,7 @@
           <section class="lh-data-view-group" data-loaded-view-group>
             <h2 class="lh-data-view-group-title">${group}</h2>
             <div class="lh-data-view-card-grid">
-              ${views.map(view => previewOnly ? lofValidationTile(view) : `<button class="lh-data-view-card" type="button" data-loaded-view-name="${view.toLowerCase()}" ${!riskResults && view === 'Structures' ? 'data-loaded-structure-view' : `data-toast="${view} data view opened."`}><span>${view}</span></button>`).join('')}
+              ${views.map(view => previewOnly ? lofValidationTile(view) : riskResults && group === 'Factors' ? factorDataViewCard(view) : `<button class="lh-data-view-card" type="button" data-loaded-view-name="${view.toLowerCase()}" ${!riskResults && view === 'Structures' ? 'data-loaded-structure-view' : `data-toast="${view} data view opened."`}><span>${view}</span></button>`).join('')}
             </div>
           </section>
         `).join('')}
@@ -7376,7 +7553,11 @@
           </div>
         </section>`;
       };
-      const riskResultDataViews = groups => dataViewCatalog(groups,'risk results',true);
+      const riskResultDataViews = groups => {
+        if (isJanaAdmin() && dataFactorSelection.lof) return factorAgGrid(dataFactorSelection.lof,factorViewName(dataFactorSelection.lof));
+        const resultGroups = isJanaAdmin() ? [...groups,['Factors',Object.keys(lofFactorNames).map(factorViewName)]] : groups;
+        return dataViewCatalog(resultGroups,isJanaAdmin() ? 'risk results and factors' : 'risk results',true);
+      };
 
       const riskExtractList = () => `
         <div class="lh-screen lh-data-views-list">
@@ -8705,7 +8886,7 @@
         const numericColumns = new Set([1,2,3,...lofFactors.map((_,index) => index + 6),columns.length - 1]);
         return `<section class="lh-ag-page">
           <div class="lh-ag-page-head">
-            <div class="lh-data-view-breadcrumb"><button type="button" data-factor-list="lof">${planPhase === '2' ? 'Risk Overview' : 'Data Management'}</button><span class="separator" aria-hidden="true">›</span><button type="button" data-factor-list="lof">${planPhase === '2' ? 'Results Explorer' : 'Data Explorer'}</button><span class="separator" aria-hidden="true">›</span><button type="button" data-factor-list="lof">Factors</button><span class="separator" aria-hidden="true">›</span><strong>${name}</strong></div>
+            <div class="lh-data-view-breadcrumb"><button type="button" data-factor-list="lof">${planPhase === '2' ? 'Risk Overview' : 'Data Management'}</button><span class="separator" aria-hidden="true">›</span><button type="button" data-factor-list="lof">${planPhase === '2' ? 'Results Explorer' : 'Data Explorer'}</button><span class="separator" aria-hidden="true">›</span><button type="button" data-factor-list="lof">${planPhase === '2' ? 'Risk' : 'Factors'}</button><span class="separator" aria-hidden="true">›</span><strong>${name}</strong></div>
             <h2>${name} Factors</h2>
           </div>
           <div class="lh-ag-toolbar"><button type="button" data-toast="Color by Value opened for the ${name} grid."><span class="lh-ag-color-icon" aria-hidden="true">◉</span>Color by Value</button></div>
@@ -9725,23 +9906,17 @@
         const editing = teamsNotificationEditing === notificationModule || !settings;
         if (editing) return `
           <div class="lh-field lh-teams-notification-field">
-            <label class="lh-field-label" for="lh-teams-notification-${notificationModule}">Teams link</label>
+            <label class="lh-field-label" for="lh-teams-notification-${notificationModule}">Teams Link:</label>
             <input class="lh-input" id="lh-teams-notification-${notificationModule}" type="url" value="${escapeHtml(teamsNotificationDrafts[notificationModule] ?? settings?.url ?? '')}" autocomplete="off" data-teams-notification-url="${notificationModule}"/>
             <span class="lh-help">Receives ${label} run progress notifications</span>
             <div class="lh-teams-notification-actions"><button class="lh-button primary small" type="button" data-teams-notification-save="${notificationModule}">${settings ? 'Save Update' : 'Save Link'}</button>${settings ? `<button class="lh-button small" type="button" data-teams-notification-cancel="${notificationModule}">Cancel</button>` : ''}</div>
           </div>`;
-        const updatedDate = configurationDate(settings.updatedAt);
-        const displayUrl = (() => {
-          try { return `${new URL(settings.url).origin}/••••`; }
-          catch { return 'Saved Teams destination'; }
-        })();
+        const updatedDate = configurationDate(settings.updatedAt).replace(/-/g,'/');
         return `
           <div class="lh-field lh-teams-notification-field">
-            <span class="lh-field-label">Teams Notifications</span>
-            <div class="lh-teams-notification-status">
-              <span><strong>Notifications connected</strong><small>${escapeHtml(displayUrl)} · Updated by ${configurationCurrentUser} on ${updatedDate}</small></span>
-            </div>
-            <span class="lh-help">Receives ${label} run progress notifications</span>
+            <span class="lh-field-label">Teams Link:</span>
+            <input class="lh-input" type="url" value="${escapeHtml(settings.url)}" readonly aria-label="Saved Teams link for ${label}"/>
+            <span class="lh-help">Updated By: ${configurationCurrentUser} on ${updatedDate}</span>
             <div class="lh-teams-notification-actions"><button class="lh-button small" type="button" data-teams-notification-edit="${notificationModule}">Update Link</button></div>
           </div>`;
       };
@@ -9761,7 +9936,7 @@
               ${notifications ? `<div class="lh-notification-tools">${Object.entries(teamsNotificationLabels).map(([key,label]) => `<article aria-label="${label} notifications"><h3>${label}</h3>${teamsNotificationSection(key)}</article>`).join('')}</div>` : dataTreatment || cards(sectionWorkflows)}
             </section>
             ${notifications ? `<dialog class="lh-modal lh-teams-notification-help" id="lh-teams-notification-help" aria-labelledby="lh-teams-notification-help-title">
-              <div class="lh-modal-head"><h2 id="lh-teams-notification-help-title">How to get a Teams notification link</h2><button class="lh-modal-close" type="button" data-teams-notification-help-close aria-label="Close Teams notification help">&times;</button></div>
+              <div class="lh-modal-head"><h2 id="lh-teams-notification-help-title">How to get a Teams Notification Link</h2></div>
               <div class="lh-modal-body">
                 <ol>
                   <li>Open <strong>Microsoft Teams</strong>, then open <strong>Workflows</strong> from Apps or your channel menu.</li>
@@ -9773,7 +9948,7 @@
                 <p>If Workflows or the template is unavailable, contact your Microsoft Teams administrator. Keep the webhook URL private.</p>
                 <a href="https://support.microsoft.com/en-us/workflows/send-messages-in-teams-using-incoming-webhooks" target="_blank" rel="noopener noreferrer">Microsoft's webhook setup guide (opens in a new tab)</a>
               </div>
-              <div class="lh-modal-footer"><button class="lh-button primary small" type="button" data-teams-notification-help-close>Got it</button></div>
+              <div class="lh-modal-footer"><button class="lh-button primary small" type="button" data-teams-notification-help-close>Close</button></div>
             </dialog>` : ''}
           </div>`;
       };
@@ -10810,6 +10985,7 @@
         return `<div class="lh-current-state ${hasData ? 'has-assessment' : 'no-assessment'} ${currentStateView === 'graphs' ? 'is-risk-graphs' : ''}">
           <div class="lh-current-state-toolbar">
             <div class="lh-current-state-tabs">${[['lof','LoF'],['cof','CoF'],['graphs','Risk'],['table','Data Table']].map(([key,label]) => `<button class="lh-tab lh-current-state-tab ${currentStateView === key ? 'is-active' : ''}" type="button" data-current-view="${key}" aria-pressed="${currentStateView === key}" ${['lof','cof'].includes(key) && !isJanaAdmin() ? 'hidden' : ''}>${label}</button>`).join('')}${isCofWorkbookTab() ? '' : `<button id="lh-dashboard-filters" type="button" ${['graphs','table'].includes(currentStateView) ? `data-current-risk-filters aria-label="Risk filters${currentStateRiskFiltersActive(currentStateRiskFilters) ? ' applied' : ''}" aria-expanded="${Boolean(currentStateRiskFilterDraft)}" ${hasData ? '' : 'disabled'}` : 'data-validation-panel="filters"'} aria-haspopup="dialog">${root.querySelector('#lh-validation-filters').innerHTML}</button>`}</div>
+            ${currentStateView === 'lof' && validationUpdatedLofDashboard() ? `<button class="lh-current-state-tool lh-lof-summary-toggle" type="button" data-lof-summary-toggle aria-controls="lh-lof-summary-panel" aria-expanded="${!validationLofSidebarCollapsed}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="1"/><path d="M2 5h12M6 5v9M4 3.5h.01M7 3.5h.01M10 3.5h.01"/></svg>Run Summary</button>` : ''}
           </div>
           ${currentStateUseExports() && ['graphs','table'].includes(currentStateView) && hasData && currentStateExportScope().missingDetails.length ? `<p class="lh-risk-coverage-note"><strong>${currentStateExportScope().missingDetails.length} routes excluded: segment detail not provided for the active filters.</strong></p>` : ''}
           ${currentStateView === 'lof' ? `<div class="lh-dashboard-validation">${validationComparisonDashboard()}</div>` : currentStateView === 'cof' ? planPhase === '2' ? `${currentCofWorkbookDashboard()}${validationDashboardDialog()}` : `<div class="lh-screen" aria-label="CoF Graph"><div class="lh-data-progress-empty"><div><strong>CoF Graph preview</strong><p>This is a placeholder. Validation content and actions are not implemented yet.</p></div></div></div>${validationDashboardDialog()}` : currentStateView === 'table' ? currentStateDataTable(hasData)+validationDashboardDialog() : `<div class="lh-current-state-dashboard ${routeDetail ? 'is-route-detail' : 'is-network-overview'}">
@@ -11182,13 +11358,19 @@
       let validationSelectedFlag = '';
       let validationDrillThreat = '';
       let validationUnderlyingOpen = false;
-      let validationLofSidebarCollapsed = false;
+      let validationLofSidebarCollapsed = true;
       let validationLofResizeObserver;
+      let validationSupportingChartObserver;
       const validationUpdatedLofDashboard = () => planPhase === '2' && moduleName === 'risk-management' && currentStateView === 'lof';
       let validationLofCommentThreat = '';
       let validationLofCommentSubthreat = '';
       const validationOverviewGeometry = new WeakMap();
       const validationLayoutDashboardHeight = () => {
+        const summary = root.querySelector('.lh-lof-analysis-sidebar');
+        if (summary) {
+          const navBottom = root.querySelector('.lh-topbar').getBoundingClientRect().bottom;
+          summary.style.setProperty('--lh-lof-summary-top',`${Math.max(0,navBottom)}px`);
+        }
         const grid = root.querySelector('.lh-lof-insights .lh-validation-dashboard-grid:has(> .lh-validation-side-table)');
         if (!grid) return;
         const top = grid.getBoundingClientRect().top+window.scrollY;
@@ -11777,15 +11959,17 @@
         const title = planPhase === '2' && showDataLink ? chart.combinedObserved ? validationDrillThreat ? `${validationDrillThreat} Subthreat Comparison` : 'Threat Comparison' : dataset.slug === 'mileage' ? 'Mileage Comparison' : dataset.slug === 'structure-analysis' ? 'Structure Analysis' : chart.combinedDensity ? 'Failure Density by Location' : group.title : group.title;
         const scopeControl = chart.lofScope && !(planPhase === '2' && showDataLink && chart.combinedObserved) ? `<label>LoF scope<select aria-label="LoF scope" data-validation-chart-filter="scope" data-validation-chart-group="${escapeHtml(group.key)}">${['Overall','Client','State'].map(scope => `<option value="${scope}" ${scope === selected.scope ? 'selected' : ''} ${group.charts.some(item => item.lofScope === scope && String(item.years) === selected.years && validationChartMetric(item) === selected.metric) ? '' : 'disabled'}>${scope}</option>`).join('')}</select></label>` : '';
         const sortControl = planPhase === '2' && showDataLink ? '' : `<label>Sort<select aria-label="Sort chart" data-validation-chart-filter="sort" data-validation-chart-group="${escapeHtml(group.key)}">${[['default','Default'],['risk-asc','Risk ↑'],['risk-desc','Risk ↓'],['alpha-asc','Alphabetical ↑'],['alpha-desc','Alphabetical ↓']].map(([value,label]) => `<option value="${value}" ${selected.sort === value ? 'selected' : ''}>${label}</option>`).join('')}</select></label>`;
-        const backControl = planPhase === '2' && showDataLink && chart.combinedObserved && (validationUnderlyingOpen || validationDrillThreat) && (!validationUpdatedLofDashboard() || validationDrillThreat) ? '<button class="lh-validation-drill-back" type="button" data-validation-drill-back aria-label="Back to overview" title="Back to overview"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></button>' : '';
+        const backControl = planPhase === '2' && showDataLink && chart.combinedObserved && (validationUnderlyingOpen || validationDrillThreat) ? '<button class="lh-validation-drill-back" type="button" data-validation-drill-back aria-label="Back to overview" title="Back to overview"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></button>' : '';
+        const detailControl = planPhase === '2' && showDataLink && chart.combinedObserved && validationUpdatedLofDashboard() && !validationUnderlyingOpen && !validationDrillThreat
+          ? '<button class="lh-validation-detail-open" type="button" data-validation-detail-open aria-label="Open detailed threat comparison" title="Open detailed threat comparison"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>' : '';
         const subthreatView = planPhase === '2' && showDataLink && chart.combinedObserved && Boolean(validationDrillThreat);
         const threatTableView = validationUpdatedLofDashboard() && showDataLink && chart.combinedObserved && validationUnderlyingOpen && !validationDrillThreat;
         const reviewTabs = backControl && !threatTableView ? `<div class="lh-validation-period-tabs lh-validation-review-tabs" role="group" aria-label="Comparison table view">${['results','comments'].map(tab => `<button type="button" data-validation-review-tab="${tab}" aria-pressed="${validationReviewTab === tab}"${tab === 'comments' ? ` aria-label="Comments (${validationCommentCount(chart,validationDrillThreat)} comments)"` : ''}>${tab === 'results' ? 'Results' : `Comments<span class="lh-validation-comment-count" aria-hidden="true">${validationCommentCount(chart,validationDrillThreat)}</span>`}</button>`).join('')}</div>` : '';
-        const header = `<div class="lh-validation-chart-head${reviewTabs ? ' is-review-header' : ''}"><span>${backControl}${escapeHtml(title)}</span><div class="lh-validation-chart-controls">
+        const header = `<div class="lh-validation-chart-head${reviewTabs ? ' is-review-header' : ''}"><span>${escapeHtml(title)}${backControl}${detailControl}</span><div class="lh-validation-chart-controls">
           ${reviewTabs}
           ${subthreatView ? '' : scopeControl}
           ${planPhase === '2' && showDataLink ? '' : `<select aria-label="Time Frame" data-validation-chart-filter="years" data-validation-chart-group="${escapeHtml(group.key)}" ${years.length === 1 ? 'disabled' : ''}>${years.map(year => `<option value="${year}" ${year === selected.years ? 'selected' : ''}>${year === 'null' ? 'Run-specific' : `${year} years`}</option>`).join('')}</select>`}
-          <select aria-label="${chart.combinedDensity ? 'Group failure density by' : chart.combinedMileage ? 'Mileage comparison' : 'Metric'}" data-validation-chart-filter="metric" data-validation-chart-group="${escapeHtml(group.key)}" ${metrics.length === 1 ? 'disabled' : ''}>${metrics.map(metric => `<option value="${escapeHtml(metric)}" ${metric === selected.metric ? 'selected' : ''} ${group.charts.some(item => String(item.years) === selected.years && validationChartMetric(item) === metric && (!item.lofScope || item.lofScope === selected.scope)) ? '' : 'disabled'}>${escapeHtml(metric)}</option>`).join('')}</select>
+          <select aria-label="${chart.combinedDensity ? 'Group failure density by' : chart.combinedMileage ? 'Mileage comparison' : 'Metric'}" data-validation-chart-filter="metric" data-validation-chart-group="${escapeHtml(group.key)}" ${metrics.length === 1 ? 'disabled' : ''}>${metrics.map(metric => `<option value="${escapeHtml(metric)}" ${metric === selected.metric ? 'selected' : ''} ${group.charts.some(item => String(item.years) === selected.years && validationChartMetric(item) === metric && (!item.lofScope || item.lofScope === selected.scope)) ? '' : 'disabled'}>${escapeHtml(chart.phmsaComparison ? metric.replace(/\b[a-z]/g,letter => letter.toUpperCase()) : metric)}</option>`).join('')}</select>
           <details class="lh-validation-chart-menu"><summary aria-label="Chart options">&#8942;</summary><div>${sortControl}${showDataLink ? chart.phmsaComparison ? ['Client','Overall','State'].map(scope => `<button type="button" data-validation-open="observed-expected-${scope.toLowerCase()}">Open ${scope} PHMSA data</button>`).join('') : `<button type="button" data-validation-open="${chart.dataSlug || dataset.slug}">Open underlying data</button>` : ''}<button type="button" data-validation-chart-export="png" data-validation-export-key="${escapeHtml(group.key)}">Export chart as image</button><button type="button" data-validation-chart-export="csv" data-validation-export-key="${escapeHtml(group.key)}">Export chart as data</button></div></details>
         </div></div>`;
         return validationChartMarkup(dataset,chart,{key:group.key,header,showDataLink,dashboard:showDataLink});
@@ -11920,6 +12104,9 @@
       };
       const validationLofThreatCard = ({dataset,chart,card,key,points,visiblePoints,categories,valueFor,maximum,unit,clientInterval,hidden}) => {
         const runs = validationSelectedHistoryRuns();
+        const benchmarkPoint = points.find(point => point.run === 'PHMSA benchmark');
+        const seriesLabel = point => point.run === 'PHMSA benchmark' && !chart.allDensityScopes ? 'PHMSA' : point.label;
+        const seriesHeading = (label,color) => `<span class="lh-lof-threat-series-heading"><i style="--lh-series-color:${escapeHtml(color)}" aria-hidden="true"></i><span>${escapeHtml(label)}</span></span>`;
         const reviewChart = card.reviewChart || chart;
         const checks = new Map(validationComparisonRows([reviewChart]).map(row => [row.threat,row]));
         if (validationLofCommentThreat && !checks.has(validationLofCommentThreat)) validationLofCommentThreat = '';
@@ -11951,11 +12138,11 @@
           const latest = validationSuccessfulRuns()[0];
           const latestIndex = latest ? runs.findIndex(run => validationRunKey(run) === validationRunKey(latest)) : -1;
           const models = points.filter(point => point.run !== 'PHMSA benchmark');
-          const tooltip = `<strong>${escapeHtml(threat)}</strong>${points.map(point => `<div class="lh-validation-chart-tooltip-row"><i style="background:${point.color}"></i><span>${escapeHtml(point.label)}</span><b>${valueFor(point,threat) === null ? 'Unavailable' : validationNumber(valueFor(point,threat))} ${unit}</b></div>`).join('')}${clientInterval?.values.get(threat)?.interval ? `<div>Client PHMSA 15th–85th bounds: ${validationNumber(clientInterval.values.get(threat).interval.lower)}–${validationNumber(clientInterval.values.get(threat).interval.upper)} ${unit}</div>` : ''}`;
+          const tooltip = `<strong>${escapeHtml(threat)}</strong>${points.map(point => `<div class="lh-validation-chart-tooltip-row"><i style="background:${point.color}"></i><span>${escapeHtml(seriesLabel(point))}</span><b>${valueFor(point,threat) === null ? 'Unavailable' : validationNumber(valueFor(point,threat))} ${unit}</b></div>`).join('')}${clientInterval?.values.get(threat)?.interval ? `<div>Client PHMSA 15th–85th bounds: ${validationNumber(clientInterval.values.get(threat).interval.lower)}–${validationNumber(clientInterval.values.get(threat).interval.upper)} ${unit}</div>` : ''}`;
           return `<tr data-lof-threat-row="${escapeHtml(threat)}" class="${expanded ? 'is-expanded' : ''}"><td><span class="lh-lof-threat-name"><button class="lh-validation-row-expand" type="button" data-validation-row-expand="${escapeHtml(flagKey)}" aria-expanded="${expanded}" aria-controls="lh-lof-subthreat-${encodeURIComponent(flagKey)}" aria-label="Toggle subthreats for ${escapeHtml(threat)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>${escapeHtml(threat)}</span></td>
             <td class="lh-lof-bars-cell"><svg class="lh-lof-threat-bars" viewBox="0 0 1000 48" preserveAspectRatio="none" role="img" aria-label="${escapeHtml(threat)} comparison"><g data-validation-threat="${escapeHtml(threat)}" data-validation-tooltip="${escapeHtml(tooltip)}" tabindex="0" role="img" aria-label="${escapeHtml(threat)} comparison">${barMarkup(threat,true)}</g></svg></td>
             <td>${validationNumber(check.benchmark)}</td>${runs.map((run,index) => `<td class="${validationAlignment(check.benchmark,check[`run-${index}`])?.spike ? 'is-flagged' : ''}" data-lof-run-value="${index}">${validationNumber(check[`run-${index}`])}</td>`).join('')}<td>${validationApprovalActions(check)}</td><td>${validationLatestCommentMarkup(chart,threat)}</td><td>${validationLofCommentButton(chart,threat)}</td></tr>
-            <tr id="lh-lof-subthreat-${encodeURIComponent(flagKey)}" class="lh-lof-subthreat-head" ${expanded ? '' : 'hidden'}><th scope="col">Subthreat</th><th></th><th>${chart.rate ? '' : 'Count'}</th><th colspan="${runs.length+1}">Density (1/mi-yr)</th><th scope="col">Latest comment</th><th></th></tr>
+            <tr id="lh-lof-subthreat-${encodeURIComponent(flagKey)}" class="lh-lof-subthreat-head" ${expanded ? '' : 'hidden'}><th scope="col">Threat</th><th></th><th>${chart.rate ? '' : 'Count'}</th><th colspan="${runs.length+1}">Density (1/mi-yr)</th><th scope="col">Latest comment</th><th></th></tr>
             ${detail ? detail.points.filter(point => point.run !== 'PHMSA benchmark').map(point => {
               const model = latestIndex < 0 ? null : models[latestIndex];
               const value = model ? detail.valueFor(point,model.run) : null;
@@ -11965,11 +12152,15 @@
               return `<tr class="lh-lof-subthreat-row" data-validation-subthreat="${escapeHtml(point.label)}"><td>${escapeHtml(point.label)}</td><td class="lh-lof-bars-cell"><svg class="lh-lof-threat-bars" viewBox="0 0 1000 28" preserveAspectRatio="none" aria-hidden="true">${value === null || hidden.has(model?.label) ? '' : `<rect x="0" y="8" width="${value/maximum*1000}" height="12" fill="${point.color}"/>`}</svg></td><td>${chart.rate || value === null ? '' : validationNumber(value)}</td><td colspan="${runs.length+1}">${rate === null ? 'Unavailable' : rate.toExponential(3)}</td><td>${validationLatestCommentMarkup(chart,threat,point.label)}</td><td>${validationLofCommentButton(chart,threat,point.label)}</td></tr>`;
             }).join('') : ''}`;
         }).join('');
-        const legend = [...points.map(point => [point.label,point.run === 'PHMSA benchmark' ? chart.allDensityScopes ? point.label : 'Client PHMSA' : point.run || point.label,point.color]),...(clientInterval ? [['PHMSA error bars','PHMSA Error Bars','']] : [])].map(([series,label,color]) => `<button type="button" data-validation-legend="${escapeHtml(key)}" data-validation-series="${escapeHtml(series)}" aria-pressed="${!hidden.has(series)}"><i ${color ? `style="background:${color};--lh-series-color:${color}"` : 'class="lh-validation-interval-key"'} aria-hidden="true"></i><span>${escapeHtml(label)}</span></button>`).join('');
+        const legend = [...points.map(point => [point.label,point.run === 'PHMSA benchmark' ? chart.allDensityScopes ? point.label : 'PHMSA' : point.run || point.label,point.color]),...(clientInterval ? [['PHMSA error bars','PHMSA Error Bars','']] : [])].map(([series,label,color]) => `<button type="button" data-validation-legend="${escapeHtml(key)}" data-validation-series="${escapeHtml(series)}" aria-pressed="${!hidden.has(series)}"><i ${color ? `style="background:${color};--lh-series-color:${color}"` : 'class="lh-validation-interval-key"'} aria-hidden="true"></i><span>${escapeHtml(label)}</span></button>`).join('');
         return `<figure class="lh-phmsa-chart lh-storybook-chart lh-validation-side-table lh-lof-threat-card" data-validation-chart="${dataset.slug}" data-chart-period="${chart.years}" data-validation-card-key="${escapeHtml(key)}">
           <figcaption>${card.header}</figcaption>${validationReviewError ? `<p role="alert">${escapeHtml(validationReviewError)}</p>` : ''}
           <div class="lh-validation-chart-scroll"><table class="lh-lof-threat-table" style="--lh-lof-run-count:${Math.max(1,runs.length)}" aria-label="Threat comparison chart and values"><colgroup><col style="width:18%"><col><col style="width:7%">${runs.map(() => '<col style="width:8%">').join('')}<col style="width:11%"><col style="width:18%"><col style="width:4%"></colgroup>
-            <thead><tr><th scope="col">Threat</th><th scope="col" class="lh-lof-bars-cell">${chart.rate ? 'Density (1/mi-yr)' : 'Count'}<div class="lh-lof-threat-axis">${axis}</div></th><th scope="col">PHMSA</th>${runs.map(run => `<th scope="col" title="${escapeHtml(validationRunLabel(run))}">${escapeHtml(run.id)}</th>`).join('')}<th scope="col">Approval</th><th scope="col">Latest comment</th><th scope="col" aria-label="Comments"></th></tr></thead>
+            <thead><tr><th scope="col">Threat Grouping</th><th scope="col" class="lh-lof-bars-cell">${chart.rate ? 'Density (1/mi-yr)' : 'Count'}<div class="lh-lof-threat-axis">${axis}</div></th><th scope="col">${seriesHeading('PHMSA',benchmarkPoint?.color || validationChartColors[0])}</th>${runs.map((run,index) => {
+              const point = points.find(item => item.run !== 'PHMSA benchmark' && item.label.startsWith(validationRunLabel(run)));
+              const color = point?.color || validationChartColors[(index+1)%validationChartColors.length];
+              return `<th scope="col" title="${escapeHtml(validationRunLabel(run))}">${seriesHeading(run.id,color)}</th>`;
+            }).join('')}<th scope="col">Approval</th><th scope="col">Latest comment</th><th scope="col" aria-label="Comments"></th></tr></thead>
             <tbody>${rows || `<tr><td colspan="${runs.length+6}">No matching comparisons.</td></tr>`}</tbody></table><div class="lh-validation-chart-tooltip" role="tooltip" hidden></div></div>
           <div class="lh-validation-chart-legend" role="group" aria-label="Threat comparison series">${legend}</div>${validationLofCommentsPanel(reviewChart)}
           <svg data-lof-export-plot hidden aria-hidden="true" viewBox="0 0 1300 ${categories.length*50+44}" style="font-family:Inter,system-ui,sans-serif;fill:#58595b"><text x="250" y="16" font-size="12">${unit}</text>${Array.from({length:5},(_,index) => `<text x="${250+index*250}" y="32" font-size="12" text-anchor="middle">${validationNumber(maximum*index/4)}</text>`).join('')}${categories.map((threat,index) => `<g transform="translate(0 ${44+index*50})"><text x="8" y="26" font-size="12">${escapeHtml(threat)}</text><g transform="translate(250 0)">${barMarkup(threat)}</g></g>`).join('')}</svg>
@@ -12045,7 +12236,7 @@
         const unit = chart.rate ? '1/mi-yr' : dataset.slug === 'mileage' ? 'mi' : dataset.slug === 'structure-analysis' ? chart.section === 'Occupant totals' ? 'people' : 'structures' : 'count';
         const wholeNumberAxis = ['count','people','structures'].includes(unit);
         const maximum = wholeNumberAxis ? Math.max(1,Math.ceil(highest * 1.15 / 4)) * 4 : highest > 0 ? highest * 1.15 : 1;
-        const axisSteps = chart.phmsaComparison || validationUpdatedLofDashboard() && chart.combinedDensity ? 2 : 4;
+        const axisSteps = chart.phmsaComparison ? 4 : validationUpdatedLofDashboard() && chart.combinedDensity ? 2 : 4;
         const axisTick = value => wholeNumberAxis ? new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(value) : validationAxisTick(value);
         const chartId = `validation-chart-${dataset.slug}-${chart.years || 'run'}-${dataset.charts.indexOf(chart)}`;
         const sideTable = planPhase === '2' && card.dashboard && chart.combinedObserved;
@@ -12054,25 +12245,27 @@
         const cofStructure = planPhase === '2' && card.dashboard && dataset.slug === 'structure-analysis' && currentStateView === 'cof';
         const fixedAxes = planPhase === '2' && card.dashboard && !ringChart && !chart.combinedObserved && !cofStructure;
         const pinnedAxis = fixedAxes || splitDetail && !chart.subthreatDetail;
-        const barHeight = stacked || separateSubthreats ? 22 : threatDetail ? 30 : splitDetail ? 20 : fixedAxes ? 12 : visiblePoints.length > 1 ? 8 : 16;
-        const barGap = threatDetail ? 14 : splitDetail ? 4 : fixedAxes ? 3 : 2;
+        const barHeight = chart.phmsaComparison ? 6 : stacked || separateSubthreats ? 22 : threatDetail ? 30 : splitDetail ? 20 : fixedAxes ? 12 : visiblePoints.length > 1 ? 8 : 16;
+        const barGap = chart.phmsaComparison ? 2 : threatDetail ? 14 : splitDetail ? 4 : fixedAxes ? 3 : 2;
         const groupHeight = stacked ? barHeight : (chart.subthreatDetail ? Math.max(1,visiblePoints.filter(point => point.run !== 'PHMSA benchmark').length) : visiblePoints.length) * (barHeight+barGap) - barGap;
         const supportingHorizontal = planPhase === '2' && card.dashboard && (chart.phmsaComparison || ['mileage','failure-density'].includes(dataset.slug));
         const wrapSupportingLabels = supportingHorizontal && validationUpdatedLofDashboard();
         const splitLabelLines = new Map((splitDetail && (!threatDetail || chart.subthreatDetail) || wrapSupportingLabels) ? categories.map(category => {
           const lines = [];
           if (!wrapSupportingLabels) return [category,[category]];
-          category.split(/\s+/).forEach(word => {
+          (chart.phmsaComparison ? category.replaceAll('/','/ ') : category).split(/\s+/).forEach(word => {
             const last = lines.length-1;
-            if (last >= 0 && `${lines[last]} ${word}`.length <= 16) lines[last] += ` ${word}`;
+            if (last >= 0 && `${lines[last]} ${word}`.length <= (chart.phmsaComparison ? 12 : 16)) lines[last] += ` ${word}`;
             else lines.push(word);
           });
           return [category,lines];
         }) : []);
-        const rowHeight = Math.max(wrapSupportingLabels ? 192/Math.max(1,categories.length) : 24,groupHeight + (splitDetail ? 24 : fixedAxes ? 14 : visiblePoints.length > 1 ? 6 : 8),...Array.from(splitLabelLines.values(),lines => lines.length*14+12));
+        const labelLineHeight = chart.phmsaComparison ? 12 : 14;
+        const axisViewHeight = chart.phmsaComparison ? 48 : 56;
+        const rowHeight = chart.phmsaComparison ? 41 : Math.max(wrapSupportingLabels ? 192/Math.max(1,categories.length) : 24,groupHeight + (splitDetail ? 24 : fixedAxes ? 14 : visiblePoints.length > 1 ? 6 : 8),...Array.from(splitLabelLines.values(),lines => lines.length*14+12));
         let rowsHeight = 0;
         const rowLayouts = categories.map(category => {
-          const height = chart.subthreatDetail && !separateSubthreats ? barHeight+24 : rowHeight;
+          const height = chart.phmsaComparison ? Math.max(rowHeight,(splitLabelLines.get(category)?.length || 1)*labelLineHeight+12) : chart.subthreatDetail && !separateSubthreats ? barHeight+24 : rowHeight;
           const layout = {top:rowsHeight,height};
           rowsHeight += height;
           return layout;
@@ -12082,12 +12275,12 @@
         const availableWidth = root.clientWidth;
         const dashboardWidth = sideTable || dataset.slug === 'structure-analysis' || availableWidth <= 700 ? availableWidth-100 : availableWidth <= 1250 ? availableWidth/2-70 : (availableWidth-108)*1.25/3.15;
         const supportingWidth = validationUpdatedLofDashboard() ? Math.min(440,availableWidth-80)-28 : availableWidth-32 > 950 ? (availableWidth-72)/3 : chart.phmsaComparison ? availableWidth-32 : availableWidth-32 > 600 ? (availableWidth-52)/2 : availableWidth-32;
-        const svgWidth = cofStructure ? Math.max(300,availableWidth>1100 ? availableWidth*.22-20 : availableWidth-60) : wrapSupportingLabels ? Math.max(300,supportingWidth-32) : supportingHorizontal ? Math.max(360,availableWidth>1100 ? (availableWidth-108)/4 : availableWidth-100) : splitDetail ? Math.max(560,availableWidth > 1100 ? chart.subthreatDetail ? availableWidth*.42-32 : availableWidth*.55-80 : availableWidth-100) : overview ? Math.max(1000,availableWidth-(validationLofSidebarCollapsed ? 90 : 530)) : vertical ? Math.max(1120,availableWidth-42) : fixedAxes ? Math.max(360,dashboardWidth) : compact ? 760 : 960;
-        const supportingLabelWidth = Math.max(80,...categories.map(category => Math.min(category.length,wrapSupportingLabels ? 16 : 22)*7+16));
+        const svgWidth = cofStructure ? Math.max(300,availableWidth>1100 ? availableWidth*.22-20 : availableWidth-60) : wrapSupportingLabels ? Math.max(300,supportingWidth-32) : supportingHorizontal ? Math.max(360,availableWidth>1100 ? (availableWidth-108)/4 : availableWidth-100) : splitDetail ? Math.max(560,availableWidth > 1100 ? chart.subthreatDetail ? availableWidth*.42-32 : availableWidth*.55-80 : availableWidth-100) : overview ? Math.max(1000,availableWidth-42) : vertical ? Math.max(1120,availableWidth-42) : fixedAxes ? Math.max(360,dashboardWidth) : compact ? 760 : 960;
+        const supportingLabelWidth = chart.phmsaComparison ? Math.max(80,...Array.from(splitLabelLines.values(),lines => Math.max(...lines.map(line => line.length*5+14)))) : Math.max(80,...categories.map(category => Math.min(category.length,wrapSupportingLabels ? 16 : 22)*(wrapSupportingLabels ? 6 : 7)+(wrapSupportingLabels ? 12 : 16)));
         const splitLabelWidth = threatDetail && !chart.subthreatDetail ? 175 : Math.max(175,...categories.map(category => category.length*7+16));
         const plot = vertical
           ? {left:cofStructure ? 58 : 88,top:sideTable ? 8 : 16,width:svgWidth-(cofStructure ? 76 : 112),height:cofStructure ? 330 : sideTable ? validationUpdatedLofDashboard() && !overview ? 500 : 225 : Math.max(75,Math.min(160,innerHeight*.12))}
-          : {left:fixedAxes ? supportingLabelWidth : splitDetail ? splitLabelWidth : compact ? 205 : 240,top:8,width:fixedAxes ? svgWidth-supportingLabelWidth-30 : splitDetail ? svgWidth-splitLabelWidth-(chart.subthreatDetail ? 100 : 30) : compact ? 535 : 690,height:rowsHeight + 16};
+          : {left:fixedAxes ? supportingLabelWidth : splitDetail ? splitLabelWidth : compact ? 205 : 240,top:chart.phmsaComparison ? 0 : 8,width:fixedAxes ? svgWidth-supportingLabelWidth-(chart.phmsaComparison ? 12 : 30) : splitDetail ? svgWidth-splitLabelWidth-(chart.subthreatDetail ? 100 : 30) : compact ? 535 : 690,height:rowsHeight + 16};
         const bottom = plot.top + plot.height;
         const categoryWidth = plot.width / Math.max(1,categories.length);
         const columnWidth = Math.min(cofStructure ? 14 : chart.subthreatDetail ? 40 : 26,categoryWidth * .72 / Math.max(1,stacked ? 1 : visiblePoints.length));
@@ -12104,13 +12297,13 @@
           ${chart.subthreatDetail && !chart.rate ? '<p class="lh-validation-note">Subthreat counts are illustrative allocations of each run total using its subthreat rate shares, not independently supplied counts.</p>' : ''}
           ${sideTable && planPhase === '2' && !splitDetail && !validationUpdatedLofDashboard() ? `<button class="lh-validation-table-toggle" type="button" data-validation-table-toggle aria-expanded="false" aria-label="Open comparison table" title="Open comparison table"><svg width="16" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>` : ''}
           ${sideTable ? '<div class="lh-validation-comparison-layout-row"><div class="lh-validation-comparison-plot">' : ''}
-          ${values.length && ringChart ? validationRingChart(visiblePoints,categories,valueFor,chartId,chart.title,unit,category => categoryColors.get(category)) : values.length ? `${pinnedAxis ? `<div class="lh-validation-fixed-axes">` : ''}<div class="lh-validation-chart-scroll lh-validation-bars${vertical ? ' lh-validation-vertical-bars' : ''}${splitDetail ? ' lh-validation-horizontal-detail' : ''}${fixedAxes && categories.length === 1 ? ' is-single-category' : ''}"><svg viewBox="0 0 ${svgWidth} ${bottom + (pinnedAxis ? 0 : vertical ? sideTable ? 58 : 88 : 64)}"${wrapSupportingLabels && !chart.phmsaComparison ? ' preserveAspectRatio="none"' : ''} role="img" aria-labelledby="${chartId}" style="font-family:${compact ? 'Inter,ui-sans-serif,system-ui,sans-serif' : 'Arial,sans-serif'};fill:${compact ? '#58595b' : '#231f20'}">
+          ${values.length && ringChart ? validationRingChart(visiblePoints,categories,valueFor,chartId,chart.title,unit,category => categoryColors.get(category)) : values.length ? `${pinnedAxis ? `<div class="lh-validation-fixed-axes">` : ''}<div class="lh-validation-chart-scroll lh-validation-bars${vertical ? ' lh-validation-vertical-bars' : ''}${splitDetail ? ' lh-validation-horizontal-detail' : ''}${fixedAxes && categories.length === 1 ? ' is-single-category' : ''}"><svg viewBox="0 0 ${svgWidth} ${bottom + (pinnedAxis ? 0 : vertical ? sideTable ? 58 : 88 : 64)}"${wrapSupportingLabels && !chart.phmsaComparison ? ' preserveAspectRatio="none" data-validation-text-aspect' : ''} role="img" aria-labelledby="${chartId}" style="font-family:${compact ? 'Inter,ui-sans-serif,system-ui,sans-serif' : 'Arial,sans-serif'};fill:${compact ? '#58595b' : '#231f20'}">
             <title id="${chartId}">${escapeHtml(sideTable || chart.phmsaComparison ? comparisonTitle : chart.title)}</title><desc>Representative data only. ${vertical ? 'Vertical' : 'Horizontal'} ${stacked ? 'stacked' : 'grouped'} bars; ${unit}. ${chart.subthreatDetail ? 'Segments show subthreat contributions to each LoF run total. PHMSA benchmarks are separate teal bars.' : stacked ? 'Segments show separate comparison series, not a deduplicated total. Missing values are unavailable, not zero.' : chart.rate ? 'Arithmetic mean of rates, not a weighted pooled rate.' : 'Totals by category.'} ${escapeHtml(visiblePoints.map(point => `${point.label}: ${categories.map(key => `${key} ${valueFor(point,key) === null ? 'unavailable' : valueFor(point,key)}`).join('; ')}`).join('. '))}</desc>
             ${Array.from({length:axisSteps+1},(_,index) => {
               const x = plot.left + plot.width * index / axisSteps;
               if (vertical) {
                 const y = bottom - plot.height * index / axisSteps;
-                return `<line x1="${plot.left}" x2="${plot.left+plot.width}" y1="${y}" y2="${y}" stroke="#e4e5e6" stroke-width="2" shape-rendering="crispEdges"/><text x="${plot.left-12}" y="${y+4}" text-anchor="end" font-size="12">${wholeNumberAxis ? axisTick(maximum*index/axisSteps) : validationNumber(maximum*index/axisSteps)}</text>`;
+                return `<line x1="${plot.left}" x2="${plot.left+plot.width}" y1="${y}" y2="${y}" stroke="#e4e5e6" stroke-width="2" shape-rendering="crispEdges"/><text x="${plot.left-12}" y="${y+4}" text-anchor="end" font-size="${chart.phmsaComparison ? 10 : 12}">${wholeNumberAxis ? axisTick(maximum*index/axisSteps) : validationNumber(maximum*index/axisSteps)}</text>`;
               }
               return `<line x1="${x}" x2="${x}" y1="${plot.top}" y2="${bottom}" stroke="${compact ? '#e4e5e6' : index ? '#d1d3d4' : '#808285'}" stroke-width="${compact ? 2 : 1}" shape-rendering="crispEdges"/>${pinnedAxis ? '' : `<text x="${x}" y="${bottom + 20}" text-anchor="middle" font-size="12">${wholeNumberAxis ? axisTick(maximum * index / axisSteps) : validationNumber(maximum * index / axisSteps)}</text>`}`;
             }).join('')}
@@ -12153,7 +12346,7 @@
                 return `${threatDetail && !chart.subthreatDetail ? `<text x="${plot.left-8}" y="${by+barHeight/2+4}" text-anchor="end" font-size="12"><title>${escapeHtml(seriesLabel)}</title>${escapeHtml(seriesLabel.length > 23 ? seriesLabel.slice(0,20)+'...' : seriesLabel)}</text>` : ''}<rect x="${barX}" y="${by}" width="${width}" height="${barHeight}" fill="${point.color}"${compact ? ' stroke="#fff" stroke-width="1"' : ''} data-series="${escapeHtml(point.label)}" data-value="${value}"><title>${escapeHtml(key)} - ${escapeHtml(point.label)}: ${validationNumber(value)}</title></rect>${separateSubthreats ? `<text class="lh-validation-bar-total" x="${barX+width+8}" y="${by+barHeight/2+4}" font-size="12" fill="#1f355e" pointer-events="none" data-value="${value}"><title>${escapeHtml(point.label)}: ${value} ${unit}</title>${value === 0 ? '0' : value.toExponential(3)}</text>` : ''}${high || low ? `<path d="M${xLow} ${by+barHeight/2}H${xHigh}m0 -3v6M${xLow} ${by+barHeight/2-3}v6" stroke="#62676c" fill="none"/>` : ''}`;
               }).join('') + endValue + (vertical
                 ? `<text x="${center}" y="${bottom+18}" text-anchor="middle" font-size="11"><title>${escapeHtml(key)}</title>${labelLines.map((line,lineIndex) => `<tspan x="${center}" dy="${lineIndex ? 14 : 0}">${escapeHtml(line)}</tspan>`).join('')}</text></g>`
-                : `${threatDetail && !chart.subthreatDetail ? '' : `<text x="${plot.left - 8}" y="${y + 4 - ((splitLabelLines.get(key)?.length || 1)-1)*7}" text-anchor="end" font-size="12"><title>${escapeHtml(key)}</title>${splitLabelLines.has(key) ? splitLabelLines.get(key).map((line,lineIndex) => `<tspan x="${plot.left-8}" dy="${lineIndex ? 14 : 0}">${escapeHtml(line)}</tspan>`).join('') : escapeHtml(key.length > (fixedAxes ? 22 : 32) ? key.slice(0,fixedAxes ? 19 : 29) + '...' : key)}</text>`}</g>`);
+                : `${threatDetail && !chart.subthreatDetail ? '' : `<text x="${plot.left - 8}" y="${y + 4 - ((splitLabelLines.get(key)?.length || 1)-1)*labelLineHeight/2}" text-anchor="end" font-size="${chart.phmsaComparison ? 10 : 12}"><title>${escapeHtml(key)}</title>${splitLabelLines.has(key) ? splitLabelLines.get(key).map((line,lineIndex) => `<tspan x="${plot.left-8}" dy="${lineIndex ? labelLineHeight : 0}">${escapeHtml(line)}</tspan>`).join('') : escapeHtml(key.length > (fixedAxes ? 22 : 32) ? key.slice(0,fixedAxes ? 19 : 29) + '...' : key)}</text>`}</g>`);
             }).join('')}
             ${clientInterval && visiblePoints.includes(clientInterval) && !hidden.has(intervalLegend) ? categories.map((category,index) => {
               const bounds = clientInterval.values.get(category)?.interval;
@@ -12170,7 +12363,7 @@
             }).join('') : ''}
             ${pinnedAxis ? '' : `${vertical && sideTable ? '' : `<text x="${plot.left + plot.width / 2}" y="${bottom + (vertical ? 76 : 48)}" text-anchor="middle" font-size="12" font-weight="${compact ? 600 : 500}"${compact ? ' fill="#231f20"' : ''}>${vertical ? escapeHtml(chart.category) : unit}</text>`}
             ${splitDetail && !vertical ? '' : `<text transform="translate(18 ${plot.top+plot.height/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="${compact ? 600 : 500}"${compact ? ' fill="#231f20"' : ''}>${vertical ? unit : escapeHtml(chart.category)}</text>`}`}
-          </svg><div class="lh-validation-chart-tooltip" role="tooltip" hidden></div></div>${pinnedAxis ? `<div class="lh-validation-x-axis"><svg viewBox="0 0 ${svgWidth} 56" role="img" aria-label="${escapeHtml(unit)} axis">${Array.from({length:axisSteps+1},(_,index) => `<text x="${plot.left+plot.width*index/axisSteps}" y="20" text-anchor="middle" font-size="12"><title>${validationNumber(maximum*index/axisSteps)}</title>${axisTick(maximum*index/axisSteps)}</text>`).join('')}<text x="${plot.left+plot.width/2}" y="48" text-anchor="middle" font-size="12" font-weight="600" fill="#231f20">${unit}</text></svg></div></div>` : ''}` : `<div class="lh-validation-chart-empty">${visiblePoints.length ? 'No available values for this comparison. Missing runs are not zero.' : 'All series hidden. Select a legend item to show it.'}</div>`}
+          </svg><div class="lh-validation-chart-tooltip" role="tooltip" hidden></div></div>${pinnedAxis ? `<div class="lh-validation-x-axis"><svg viewBox="0 0 ${svgWidth} ${axisViewHeight}" role="img" aria-label="${escapeHtml(unit)} axis">${Array.from({length:axisSteps+1},(_,index) => `<text x="${plot.left+plot.width*index/axisSteps}" y="${chart.phmsaComparison ? 18 : 20}" text-anchor="middle" font-size="${chart.phmsaComparison ? 10 : 12}"><title>${validationNumber(maximum*index/axisSteps)}</title>${axisTick(maximum*index/axisSteps)}</text>`).join('')}<text x="${plot.left+plot.width/2}" y="${chart.phmsaComparison ? 40 : 48}" text-anchor="middle" font-size="${chart.phmsaComparison ? 11 : 12}" font-weight="600" fill="#231f20">${unit}</text></svg></div></div>` : ''}` : `<div class="lh-validation-chart-empty">${visiblePoints.length ? 'No available values for this comparison. Missing runs are not zero.' : 'All series hidden. Select a legend item to show it.'}</div>`}
           <div class="lh-validation-chart-legend" role="group" aria-label="${escapeHtml(chart.title)} series">${chart.subthreatDetail ? `<button type="button" title="Toggle PHMSA benchmarks and stacked comparison" data-validation-legend="${escapeHtml(key)}" data-validation-series="PHMSA" aria-pressed="${!separateSubthreats}"><i style="background:${validationChartColors[0]};--lh-series-color:${validationChartColors[0]}" aria-hidden="true"></i><span>PHMSA</span></button>` : ''}${points.filter(point => !chart.subthreatDetail || point.run !== 'PHMSA benchmark').map(point => {
             const total = categories.reduce((sum,category) => sum + (valueFor(point,category) || 0),0);
             const complete = categories.every(category => valueFor(point,category) !== null);
@@ -12317,6 +12510,20 @@
         const benchmarkPeriod = period ? period.label.replace(' to ','–') : 'Unavailable';
         const predictionPeriod = period ? `2025–${2025+period.years}` : 'Unavailable';
         const updated = validationUpdatedLofDashboard();
+        if (updated) {
+          const valueRow = (key,label,value,detail='') => `<div class="lh-lof-stat" data-lof-stat="${key}"><span class="lh-lof-stat-label">${label}</span><strong class="lh-lof-stat-value${key === 'run' ? ' is-run' : key === 'flagged' ? ' is-bounds' : ''}"${detail ? ` title="${escapeHtml(detail)}"` : ''}>${key === 'run' ? `<span class="lh-lof-run-name">${value}</span>` : value}${detail && key === 'run' ? `<small>${escapeHtml(detail)}</small>` : ''}</strong></div>`;
+          const runDetail = latest ? latest.date : 'Complete a LoF run to review results.';
+          const bounds = index < 0 ? '&mdash;' : `<span aria-label="${errorBarCounts.above} above upper bound" title="Above upper bound">${errorBarCounts.above} &#8593; Above</span><span aria-label="${errorBarCounts.below} below lower bound" title="Below lower bound">${errorBarCounts.below} &#8595; Below</span>`;
+          const approvalDetail = validationReviewError ? 'Saved approvals could not be loaded.' : index < 0 ? 'Latest run not in this comparison.' : `${flagged.length-pending.length}/${flagged.length} Approved`;
+          const rows = [
+            valueRow('run','Last Completed Run',latest ? escapeHtml(validationRunLabel(latest).replace(/<[^>]*>/g,'')) : 'No completed run',runDetail),
+            valueRow('phmsa-years','PHMSA Result Year',escapeHtml(benchmarkPeriod)),
+            valueRow('lof-years','LoF Result Year',escapeHtml(predictionPeriod)),
+            valueRow('flagged','Outside PHMSA Error Bars',bounds,index < 0 ? 'Select the latest run to see results.' : `Of ${comparisons.length} threats; ${errorBarCounts.unavailable} unavailable`),
+            valueRow('pending','Awaiting Approval',validationReviewError || index < 0 ? '—' : pending.length,approvalDetail)
+          ].join('');
+          return `<section class="lh-lof-run-overview" aria-label="LoF run summary"><div class="lh-lof-overview-stats">${rows}</div></section>`;
+        }
         const periodTile = `<article class="lh-lof-stat" data-lof-stat="period">${updated ? '<span class="lh-lof-stat-label">Result Years</span>' : ''}<div class="lh-lof-stat-periods"><div><span class="lh-lof-stat-label">${updated ? 'PHMSA ' : 'PHMSA Result Years'}</span><strong class="lh-lof-stat-value is-period">${benchmarkPeriod}</strong></div><div><span class="lh-lof-stat-label">${updated ? 'LoF ' : 'LoF Result Years'}</span><strong class="lh-lof-stat-value is-period">${predictionPeriod}</strong></div></div></article>`;
         return `<section class="lh-lof-run-overview" aria-label="Latest LoF run overview">
           <div class="lh-lof-overview-stats">
@@ -12353,10 +12560,12 @@
         if (validationDrillThreat && (!observed || !validationComparisonRows([validationChartGroupSelection(observed.group,true).chart]).some(row => row.threat === validationDrillThreat))) validationDrillThreat = '';
         const overview = planPhase === '2' && observed ? validationRunOverview(validationObservedCharts().find(chart => chart.lofScope === 'Client' && String(chart.years) === validationFilters.years && chart.metric === 'Failure density')) : '';
         const ordered = planPhase === '2' ? [...cards.filter(card => card !== observed),...cards.filter(card => card === observed)] : cards;
-        const content = validationUpdatedLofDashboard() && observed ? `<div class="lh-lof-analysis-layout${validationLofSidebarCollapsed ? ' is-sidebar-collapsed' : ''}">
+        const content = validationUpdatedLofDashboard() && observed ? `<div class="lh-lof-analysis-layout${validationLofSidebarCollapsed ? '' : ' is-summary-open'}">
           <div class="lh-validation-dashboard-grid" id="lh-lof-threat-panel" aria-label="LoF threat comparison">${validationChartGroupMarkup(observed.dataset,observed.group,true)}</div>
-          <button type="button" class="lh-lof-sidebar-toggle" data-lof-sidebar-toggle aria-controls="lh-lof-threat-panel lh-lof-summary-panel" aria-expanded="${!validationLofSidebarCollapsed}" aria-label="${validationLofSidebarCollapsed ? 'Show overview, charts and summary tiles' : 'Open detailed threat comparison and hide side panel'}" title="${validationLofSidebarCollapsed ? 'Show overview, charts and summary tiles' : 'Open detailed threat comparison and hide side panel'}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${validationLofSidebarCollapsed ? 'm15 5-7 7 7 7' : 'm9 5 7 7-7 7'}"/></svg></button>
-          <aside class="lh-lof-analysis-sidebar" id="lh-lof-summary-panel" aria-label="LoF summary tiles and charts" aria-hidden="${validationLofSidebarCollapsed}" ${validationLofSidebarCollapsed ? 'inert' : ''}><div class="lh-validation-dashboard-grid lh-lof-sidebar-content">${overview}${cards.filter(card => card !== observed).map(({dataset,group}) => validationChartGroupMarkup(dataset,group,true)).join('')}</div></aside>
+          <aside class="lh-lof-analysis-sidebar" id="lh-lof-summary-panel" aria-label="LoF run summary and supporting charts" aria-hidden="${validationLofSidebarCollapsed}" ${validationLofSidebarCollapsed ? 'inert' : ''}>
+            <header class="lh-lof-summary-head"><strong>Run Summary</strong><button type="button" data-lof-summary-close aria-label="Close Run Summary" title="Close Run Summary"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg></button></header>
+            <div class="lh-validation-dashboard-grid lh-lof-sidebar-content">${overview}${cards.filter(card => card !== observed).map(({dataset,group}) => validationChartGroupMarkup(dataset,group,true)).join('')}</div>
+          </aside>
         </div>` : `<div class="lh-validation-dashboard-grid" aria-label="LoF comparison charts">${overview}${ordered.map(({dataset,group}) => validationChartGroupMarkup(dataset,group,true)).join('')}</div>`;
         return `${planPhase === '2' ? '<div class="lh-dashboard-filter-content">' : ''}<section class="lh-validation-dashboard${planPhase === '2' ? ' lh-lof-insights' : ''}${validationUpdatedLofDashboard() ? ' lh-lof-dashboard-updated' : ''}" aria-label="LoF comparison dashboard">
           ${content}
@@ -13056,6 +13265,7 @@
         if ((planPhase !== '2' && ['dashboard','lof-refinement','cof-refinement'].includes(dataViewSection)) || (!isJanaAdmin() && ['factors','lof-refinement','cof-refinement'].includes(dataViewSection))) dataViewSection = 'loaded-data';
         const showComparisonUpload = moduleName === 'data' || (['lof','cof','risk'].includes(moduleName) && isPhase3());
         const dataViewsRoute = moduleName === 'data' && viewName === 'compare';
+        if (planPhase === '2' && dataViewsRoute && ['lof-refinement','cof-refinement','factors'].includes(dataViewSection)) dataViewSection = 'risk-results';
         const resultsExplorerRoute = planPhase === '2' && dataViewsRoute && ['lof-refinement','factors','cof-refinement','risk-results'].includes(dataViewSection);
         const riskAssessmentsRoute = isPhase3() && moduleName === 'risk-management' && riskManagementView === 'assessments';
         const assessmentCreateRoute = isPhase3() && moduleName === 'risk-management' && riskManagementView === 'create-assessment';
@@ -13068,7 +13278,7 @@
         const riskBulkExportRoute = isRiskBulkExport();
         const riskValidationRoute = moduleName === 'risk-management' && riskManagementView === 'validation';
         const dataManagementRoute = dataViewsRoute || dataExportRoute;
-        const factorDetailRoute = dataViewsRoute && dataViewSection === 'factors' && Boolean(dataFactorSelection.lof);
+        const factorDetailRoute = dataViewsRoute && ['factors','risk-results'].includes(dataViewSection) && Boolean(dataFactorSelection.lof);
         const dataTransferRoute = moduleName === 'data' && viewName === 'run';
         const dataProgressRoute = moduleName === 'data' && viewName === 'progress';
         const dataHistoryRoute = moduleName === 'data' && viewName === 'comparison';
@@ -13245,7 +13455,7 @@
         });
         root.querySelectorAll('.lh-tab[data-data-view-section]').forEach(tab => {
           const section = tab.dataset.dataViewSection;
-          tab.hidden = !dataViewsRoute || (['lof-refinement','cof-refinement'].includes(section) && (planPhase !== '2' || !isJanaAdmin())) || (section === 'factors' && !isJanaAdmin()) || (planPhase === '2' && (resultsExplorerRoute ? section === 'loaded-data' : section !== 'loaded-data'));
+          tab.hidden = !dataViewsRoute || (resultsExplorerRoute && ['lof-refinement','cof-refinement','factors'].includes(section)) || (['lof-refinement','cof-refinement'].includes(section) && (planPhase !== '2' || !isJanaAdmin())) || (section === 'factors' && !isJanaAdmin()) || (planPhase === '2' && (resultsExplorerRoute ? section === 'loaded-data' : section !== 'loaded-data'));
           tab.classList.toggle('is-active', tab.dataset.dataViewSection === dataViewSection);
         });
         root.querySelectorAll('.lh-tab[data-config-section]').forEach(tab => {
@@ -13268,7 +13478,7 @@
           ? configurationSection === 'client-preferences' && configurationTool === 'notifications' ? 'Notifications' : 'Configuration' : riskBulkExportRoute ? 'Risk Bulk Export' : resultsExplorerRoute ? 'Results Explorer' : riskAssessmentsRoute ? 'Assessments' : assessmentCreateRoute ? 'Create Assessment' : heading;
         if (assessmentDetailRoute) title.textContent = validationDataTitle(validationDetail);
         if (planPhase === '2' && dataViewsRoute && dataViewSection === 'dashboard') title.textContent = 'Dashboard';
-        const routeSubtitle = planPhase === '2' && dataViewsRoute ? resultsExplorerRoute ? 'Browse LoF, CoF, Risk, and Factors.' : 'Browse loaded data.' : pageSubtitle;
+        const routeSubtitle = planPhase === '2' && dataViewsRoute ? resultsExplorerRoute ? 'Browse risk results and factors.' : 'Browse loaded data.' : pageSubtitle;
         subtitle.textContent = routeSubtitle;
         subtitle.hidden = !routeSubtitle;
         if (dataViewsRoute && dataViewSection === 'dashboard') {
@@ -13291,6 +13501,56 @@
           refinementTrigger.classList.remove('is-active');
         }
         host.innerHTML = documentationRoute ? `<iframe class="lh-user-guide-frame" src="./${releaseNotesRoute ? 'release-notes' : 'user-guide'}/index.html?phase=${planPhase}&amp;usertype=${userType}" title="Lighthouse TIMP ${releaseNotesRoute ? 'Release Notes' : 'User Guide'}"></iframe>` : screenBuilders[moduleName][viewName]();
+        root.querySelector('[data-release-about]')?.remove();
+        root.querySelector('[data-release-about-drawer]')?.remove();
+        if (releaseNotesRoute) {
+          const aboutButton = document.createElement('button');
+          aboutButton.type = 'button';
+          aboutButton.className = 'lh-release-about-trigger';
+          aboutButton.dataset.releaseAbout = '';
+          aboutButton.title = 'About Lighthouse TIMP';
+          aboutButton.setAttribute('aria-label','About Lighthouse TIMP');
+          aboutButton.setAttribute('aria-expanded','false');
+          aboutButton.setAttribute('aria-controls','lh-release-about-drawer');
+          aboutButton.disabled = true;
+          aboutButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".8" fill="currentColor" stroke="none"/></svg>';
+          const frame = host.querySelector('iframe');
+          const drawer = document.createElement('aside');
+          drawer.id = 'lh-release-about-drawer';
+          drawer.className = 'lh-lof-analysis-sidebar lh-release-about-drawer';
+          drawer.dataset.releaseAboutDrawer = '';
+          drawer.setAttribute('aria-labelledby','lh-release-about-heading');
+          drawer.setAttribute('aria-hidden','true');
+          drawer.inert = true;
+          drawer.innerHTML = '<header class="lh-lof-summary-head"><strong id="lh-release-about-heading">About Lighthouse TIMP</strong><button type="button" data-release-about-close aria-label="Close About panel"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg></button></header><div class="lh-release-about-content" data-release-about-content></div>';
+          const closeAbout = () => {
+            drawer.classList.remove('is-open');
+            drawer.inert = true;
+            drawer.setAttribute('aria-hidden','true');
+            aboutButton.setAttribute('aria-expanded','false');
+            aboutButton.focus({preventScroll:true});
+          };
+          drawer.querySelector('[data-release-about-close]').addEventListener('click',closeAbout);
+          drawer.addEventListener('keydown',event => {
+            if (event.key !== 'Escape') return;
+            event.preventDefault();
+            closeAbout();
+          });
+          root.append(drawer);
+          const sendAboutMessage = type => frame.contentWindow.postMessage({type},location.protocol === 'file:' ? '*' : location.origin);
+          frame.addEventListener('load',() => sendAboutMessage('lh-release-about-request-ready'));
+          aboutButton.addEventListener('click',() => {
+            positionReleaseAbout();
+            drawer.inert = false;
+            drawer.setAttribute('aria-hidden','false');
+            drawer.classList.add('is-open');
+            drawer.querySelector('[data-release-about-content]').scrollTop = 0;
+            aboutButton.setAttribute('aria-expanded','true');
+            drawer.querySelector('[data-release-about-close]').focus({preventScroll:true});
+          });
+          root.querySelector('.lh-page-tools').append(aboutButton);
+          sendAboutMessage('lh-release-about-request-ready');
+        }
         if (configurationJobRoute) {
           if (phmsaReportRoute) viewTabs.style.display = 'none';
           primaryAction.hidden = true;
@@ -14164,27 +14424,51 @@
         }
         validationLofResizeObserver?.disconnect();
         validationLofResizeObserver = undefined;
+        validationSupportingChartObserver?.disconnect();
+        validationSupportingChartObserver = undefined;
+        const supportingChartSvgs = host.querySelectorAll('svg[data-validation-text-aspect]');
+        if (supportingChartSvgs.length) {
+          const preserveTextAspect = () => supportingChartSvgs.forEach(svg => {
+            const viewBox = svg.viewBox.baseVal;
+            const scaleX = svg.clientWidth / viewBox.width;
+            const scaleY = svg.clientHeight / viewBox.height;
+            if (!scaleX || !scaleY) return;
+            const correction = scaleY / scaleX;
+            svg.querySelectorAll('text').forEach(text => {
+              if (!Object.prototype.hasOwnProperty.call(text.dataset,'originalAspectTransform')) text.dataset.originalAspectTransform = text.getAttribute('transform') || '';
+              const x = Number(text.getAttribute('x')) || 0;
+              const y = Number(text.getAttribute('y')) || 0;
+              const original = text.dataset.originalAspectTransform;
+              text.setAttribute('transform',`${original ? `${original} ` : ''}translate(${x} ${y}) scale(${correction} 1) translate(${-x} ${-y})`);
+            });
+          });
+          validationSupportingChartObserver = new ResizeObserver(preserveTextAspect);
+          supportingChartSvgs.forEach(svg => validationSupportingChartObserver.observe(svg));
+          preserveTextAspect();
+        }
         const analysisFigure = host.querySelector('.lh-lof-analysis-layout .lh-validation-side-table');
         if (analysisFigure) {
           validationLofResizeObserver = new ResizeObserver(validationLayoutOverviewHeight);
           validationLofResizeObserver.observe(analysisFigure);
         }
-        host.querySelector('[data-lof-sidebar-toggle]')?.addEventListener('click',event => {
-          const columns = getComputedStyle(event.currentTarget.closest('.lh-lof-analysis-layout')).gridTemplateColumns;
-          validationLofSidebarCollapsed = !validationLofSidebarCollapsed;
-          validationUnderlyingOpen = validationLofSidebarCollapsed;
-          validationDrillThreat = '';
+        const toggleLofSummary = open => {
+          validationLofSidebarCollapsed = !open;
           render();
-          host.querySelector('[data-lof-sidebar-toggle]')?.focus({preventScroll:true});
+          const toggle = host.querySelector('[data-lof-summary-toggle]');
+          toggle?.focus({preventScroll:true});
           if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            const layout = host.querySelector('.lh-lof-analysis-layout');
-            const timing = {duration:240,easing:'ease'};
-            layout.animate([{gridTemplateColumns:columns},{gridTemplateColumns:getComputedStyle(layout).gridTemplateColumns}],timing);
-            layout.querySelector('.lh-lof-analysis-sidebar').animate([
-              {visibility:'visible',opacity:validationLofSidebarCollapsed ? 1 : 0,transform:validationLofSidebarCollapsed ? 'translateX(0)' : 'translateX(24px)'},
-              {visibility:'visible',opacity:validationLofSidebarCollapsed ? 0 : 1,transform:validationLofSidebarCollapsed ? 'translateX(24px)' : 'translateX(0)'}
-            ],timing);
+            host.querySelector('.lh-lof-analysis-sidebar')?.animate(
+              open ? [{opacity:0,transform:'translateX(24px)'},{opacity:1,transform:'translateX(0)'}]
+                : [{opacity:1,transform:'translateX(0)'},{opacity:0,transform:'translateX(24px)'}],
+              {duration:180,easing:'ease'}
+            );
           }
+        };
+        host.querySelector('[data-lof-summary-toggle]')?.addEventListener('click',() => toggleLofSummary(validationLofSidebarCollapsed));
+        host.querySelector('[data-lof-summary-close]')?.addEventListener('click',() => {
+          validationLofSidebarCollapsed = true;
+          render();
+          host.querySelector('[data-lof-summary-toggle]')?.focus({preventScroll:true});
         });
         validationLayoutDashboardHeight();
         validationLayoutOverviewHeight();
@@ -14286,6 +14570,12 @@
             ],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'});
           }
         });
+        host.querySelector('[data-validation-detail-open]')?.addEventListener('click',() => {
+          validationDrillThreat = '';
+          validationUnderlyingOpen = true;
+          render();
+          host.querySelector('[data-validation-drill-back]')?.focus({preventScroll:true});
+        });
         host.querySelector('[data-validation-drill-back]')?.addEventListener('click',() => {
           const threat = validationDrillThreat;
           validationDrillThreat = '';
@@ -14294,7 +14584,7 @@
           const group = [...host.querySelectorAll('[data-validation-drill-target]')].find(item => item.dataset.validationThreat === threat);
           group?.focus({preventScroll:true});
           group?.scrollIntoView({block:'nearest',inline:'nearest'});
-          if (!group) host.querySelector('[data-validation-table-toggle]')?.focus({preventScroll:true});
+          if (!group) host.querySelector('[data-validation-detail-open]')?.focus({preventScroll:true});
         });
         host.querySelectorAll('[data-validation-legend]').forEach(button => button.addEventListener('click',() => {
           const key = button.dataset.validationLegend;
@@ -14348,9 +14638,8 @@
           if (planPhase === '2' && button.closest('.lh-validation-side-table')) {
             validationDrillThreat = '';
             validationUnderlyingOpen = true;
-            if (validationUpdatedLofDashboard()) validationLofSidebarCollapsed = true;
             render();
-            host.querySelector(validationUpdatedLofDashboard() ? '[data-lof-sidebar-toggle]' : '[data-validation-drill-back]')?.focus({preventScroll:true});
+            host.querySelector('[data-validation-drill-back]')?.focus({preventScroll:true});
             host.querySelector('.is-underlying-detail')?.scrollIntoView({block:'nearest'});
             return;
           }
@@ -16191,6 +16480,7 @@
       globalPhaseButtons.forEach(button => button.addEventListener('click', () => {
         planPhase = button.dataset.globalPhase;
         render();
+        showReleaseWelcome();
       }));
       userTypeButtons.forEach(button => button.addEventListener('click', () => {
         userType = button.dataset.userType;
@@ -16222,6 +16512,7 @@
       }));
       root.querySelectorAll('[data-data-view-section]').forEach(tab => tab.addEventListener('click', () => {
         dataViewSection = tab.dataset.dataViewSection;
+        dataFactorSelection.lof = '';
         validationDetail = '';
         if (dataViewSection === 'lof-refinement') riskExtractModel = 'lof';
         if (dataViewSection === 'cof-refinement') riskExtractModel = 'cof';
@@ -16323,6 +16614,7 @@
         event.currentTarget.querySelector('summary').focus();
       });
       render();
+      showReleaseWelcome();
     })();
   </script>
 </div>

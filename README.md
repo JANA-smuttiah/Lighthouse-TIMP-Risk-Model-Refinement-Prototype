@@ -16,6 +16,13 @@ Export the committed `prototypes/risk-model-refinement/` tree from Product
 sibling runtime JavaScript files, and preserve the `user-guide/` and
 `release-notes/` directory layouts. Do not publish source tests or planning
 documents. Keep the standalone HTML wrapper and `.nojekyll`.
+The Product repository also contains internal release notes and screenshots;
+never copy those to this public site. The public preview serves client notes
+for every role and explicitly says internal notes are unavailable when JANA
+Admin is selected. This role selector is presentation only, not access control.
+The previously published internal archive is removed from the current Pages
+tree, but this sync does not rewrite Git history; its historical public commits
+remain accessible.
 
 GitHub Pages uses the repository's existing **Deploy from a branch** setting:
 `main`, `/` (root). Merging the sync into `main` triggers the native
@@ -23,5 +30,5 @@ GitHub Pages uses the repository's existing **Deploy from a branch** setting:
 required. Verify the deployment and live HTML and assets after publication.
 
 Last synchronized source:
-`JANA-Technology/Lighthouse-TIMP-Product@06e847e569b2d79fa22e2559e69afec3b27d6d41`
-(Product PR #56).
+`JANA-Technology/Lighthouse-TIMP-Product@1986a742eac7f13315bdf60d20d225c0e03b7bed`
+(Product PR #57).
