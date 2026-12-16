@@ -10,6 +10,11 @@
   <script defer src="./release-notes.js"></script>
 </head>
 <body>
+  <div class="release-toolbar" id="release-toolbar" hidden>
+    <button class="release-about-trigger" id="release-about-trigger" type="button" aria-label="About Lighthouse TIMP" aria-controls="release-about" aria-expanded="false" title="About Lighthouse TIMP">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".8" fill="currentColor" stroke="none"/></svg>
+    </button>
+  </div>
   <div class="release-layout">
     <aside aria-label="Release notes navigation">
       <nav aria-label="Release Notes table of contents"><p class="contents-label">Table of Contents</p><div id="release-navigation"></div></nav>
@@ -18,5 +23,12 @@
       <p role="status">Loading release notes...</p>
     </main>
   </div>
+  <aside class="release-about-panel" id="release-about" role="complementary" aria-labelledby="release-about-title" aria-hidden="true" inert>
+    <div class="release-about-header">
+      <h2 id="release-about-title">About Lighthouse TIMP</h2>
+      <button class="release-about-close" id="release-about-close" type="button" aria-label="Close About panel" autofocus>&times;</button>
+    </div>
+    <div class="release-about-content" id="release-about-content"></div>
+  </aside>
 </body>
 </html>
