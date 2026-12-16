@@ -6058,7 +6058,11 @@
     .lh-release-about-content .release-details dd { margin: 0 0 12px; overflow-wrap: anywhere; }
     @media (max-width: 760px) { .lh-release-about-drawer { width: 100%; } }
     @media (prefers-reduced-motion: reduce) { .lh-release-about-drawer.is-open { transition: none; } }
-    .lh-profile-menu .lh-profile-version { display: block; padding: 9px 16px; color: #9a9fa8; background: #f7f8fa; font-size: 12px; line-height: 18px; }
+    .lh-profile-menu .lh-profile-version { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 12px 4px 16px; color: #9a9fa8; background: #f7f8fa; font-size: 12px; line-height: 18px; }
+    .lh-profile-menu .lh-profile-release-notes { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 32px; width: 32px; min-height: 32px; height: 32px; padding: 0; color: var(--lh-blue-dark); background: transparent; border-radius: 4px; }
+    .lh-profile-menu .lh-profile-release-notes:hover { background: #e8ebef; }
+    .lh-profile-menu .lh-profile-release-notes:focus-visible { outline: 2px solid #82acff; outline-offset: 1px; }
+    .lh-profile-release-notes svg { width: 18px; height: 18px; }
     #lh-ops-refinement.lh-phmsa-report-route .lh-page-head { min-height: 124px; }
     #lh-ops-refinement.lh-phmsa-report-route .lh-page-tools { display: none; }
     #lh-ops-refinement.lh-phmsa-progress-route #lh-screen-host { width: 100%; max-width: none; padding: 0; }
@@ -6187,10 +6191,14 @@
         <div class="lh-profile-menu" id="lh-profile-menu" role="menu" aria-label="User menu">
           <button class="lh-profile-option" type="button" role="menuitem" data-profile-configuration hidden>Configuration</button>
           <a class="lh-profile-option" role="menuitem" href="?module=user-guide&amp;view=run" data-user-guide>User Guide</a>
-          <a class="lh-profile-option" role="menuitem" href="?module=release-notes&amp;view=run" data-release-notes>Release Notes</a>
           <button class="lh-profile-option" type="button" role="menuitem" data-toast="Documents preview is not available in this prototype.">Documents</button>
           <button class="lh-profile-option" type="button" role="menuitem" data-toast="Logout requested.">Logout</button>
-          <div class="lh-profile-version" role="presentation">App Version 27.1.0</div>
+          <div class="lh-profile-version" role="presentation">
+            <span>App Version 27.1.0</span>
+            <a class="lh-profile-option lh-profile-release-notes" role="menuitem" href="?module=release-notes&amp;view=run" data-release-notes aria-label="Release Notes" title="Release Notes">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10.5V17M12 7v1"/></svg>
+            </a>
+          </div>
         </div>
       </div>
     </div>
