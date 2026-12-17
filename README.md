@@ -30,5 +30,5 @@ GitHub Pages uses the repository's existing **Deploy from a branch** setting:
 required. Verify the deployment and live HTML and assets after publication.
 
 Last synchronized source:
-`JANA-Technology/Lighthouse-TIMP-Product@9646f300fedb5c302a6d9d706d26654f44da87c0`
-(Product PR #60).
+`JANA-Technology/Lighthouse-TIMP-Product@01866d0d9f2c8163143215b89c5a2ac0771e5dc0`
+(Product PR #61).
