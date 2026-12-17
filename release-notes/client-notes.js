@@ -1,7 +1,7 @@
 window.lhClientReleaseNotes = {
   version:'26.4.0',
   audience:'Client release notes',
-  date:'Document updated November 24, 2026',
+  date:'Release date: November 30, 2026',
   source:'JANA-Release-Notes_TIMP_V26.4.pdf',
   sections:[
     {id:'overview',title:'Release Overview',paragraphs:[
@@ -80,7 +80,7 @@ window.lhClientReleaseArchive = [
 {
   "version": "26.3.0",
   "audience": "Client release notes",
-  "date": "Supplied client release document",
+  "date": "Release date: August 25, 2026",
   "source": "JANA-Release-Notes_TIMP_V26.3.pdf",
   "transcribed": true,
   "sections": [
@@ -220,7 +220,7 @@ window.lhClientReleaseArchive = [
 {
   "version": "26.2.0",
   "audience": "Client release notes",
-  "date": "Supplied client release document",
+  "date": "Release date: June 12, 2026",
   "source": "JANA-Release-Notes_TIMP_V26.2.pdf",
   "transcribed": true,
   "sections": [
@@ -426,7 +426,7 @@ window.lhClientReleaseArchive = [
 {
   "version": "26.1.0",
   "audience": "Client release notes",
-  "date": "Supplied client release document",
+  "date": "Release date: March 03, 2026",
   "source": "JANA-Release-Notes_TIMP_V26.1 1.pdf",
   "transcribed": true,
   "sections": [
@@ -564,7 +564,7 @@ window.lhClientReleaseArchive = [
 {
   "version": "25.2.0",
   "audience": "Client release notes",
-  "date": "Supplied client release document",
+  "date": "Release date: November 07, 2025",
   "source": "JANA-Release-Notes_TIMP_V25.2 1 1.pdf",
   "transcribed": true,
   "sections": [
